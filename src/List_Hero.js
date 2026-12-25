@@ -160,6 +160,11 @@ const LIST_HERO = [
         "jp_name": "シャルル・リヒター"
     },
     {
+        "role": "ATTACKER",
+        "name": "ATTACKER_033",
+        "jp_name": "オクトバリ・ニャル・タココ"
+    },
+    {
         "role": "GUNNER",
         "name": "GUNNER_001",
         "jp_name": "リリカ"
@@ -300,6 +305,11 @@ const LIST_HERO = [
         "jp_name": "レゼ"
     },
     {
+        "role": "GUNNER",
+        "name": "GUNNER_029",
+        "jp_name": "モモ"
+    },
+    {
         "role": "SPRINTER",
         "name": "SPRINTER_001",
         "jp_name": "十文字 アタリ"
@@ -430,6 +440,11 @@ const LIST_HERO = [
         "jp_name": "一姫"
     },
     {
+        "role": "SPRINTER",
+        "name": "SPRINTER_027",
+        "jp_name": "オカルン"
+    },
+    {
         "role": "TANK",
         "name": "TANK_001",
         "jp_name": "ジャスティス ハンコック"
@@ -508,5 +523,10 @@ const LIST_HERO = [
         "role": "TANK",
         "name": "TANK_016",
         "jp_name": "†ファースト†"
+    },
+    {
+        "role": "TANK",
+        "name": "TANK_017",
+        "jp_name": "エドワード・エルリック"
     }
 ];
