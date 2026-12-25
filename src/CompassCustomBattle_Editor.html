@@ -8,114 +8,426 @@
         :root {
             --bg-color: #121212;
             --card-bg: #1e1e1e;
-            --text-color: #e0e0e0;
-            --border-color: #333;
+            --surface-bg: #2a2a2a;
+            --text-color: #e8e8e8;
+            --muted-text: #a0a0a0;
+            --border-color: #363636;
             --primary: #bb86fc;
+            --primary-hover: #9f67f3;
             --error: #ff5555;
             --success: #03dac6;
         }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', Arial, sans-serif;
             background-color: var(--bg-color);
             color: var(--text-color);
             margin: 0;
-            padding: 0 0 50px 0; /* 下部に余白 */
+            padding: 0 0 60px 0;
+            line-height: 1.5;
         }
-        .container { max-width: 900px; margin: 0 auto; padding: 20px; }
-        h1 { text-align: center; margin-top: 20px; }
-        
+        .container { max-width: 920px; margin: 0 auto; padding: 18px; }
+        h1 { text-align: center; margin: 20px 0 14px; font-size: 1.5rem; }
+        h3, h4 { margin: 0; }
+
         /* Stickyヘッダ部分 */
         .sticky-header {
             position: sticky;
             top: 0;
             background-color: var(--bg-color);
             z-index: 100;
-            padding: 10px 20px 0;
+            padding: 8px 16px 0;
             border-bottom: 2px solid var(--border-color);
-            box-shadow: 0 4px 6px -2px rgba(0,0,0,0.5);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
         }
-        .tabs { 
-            display: flex; 
-            gap: 5px; 
-            max-width: 900px; 
-            margin: 0 auto; 
+        .tabs {
+            display: flex;
+            gap: 6px;
+            max-width: 920px;
+            margin: 0 auto;
+            overflow-x: auto;
         }
         .tab-btn {
-            background-color: transparent; border: none; color: #888;
-            padding: 12px 20px; font-size: 16px; cursor: pointer; font-weight: bold;
-            transition: all 0.2s; border-bottom: 3px solid transparent; margin-bottom: -2px;
+            background-color: transparent;
+            border: none;
+            color: var(--muted-text);
+            padding: 12px 18px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.15s;
+            border-bottom: 3px solid transparent;
+            margin-bottom: -2px;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
         }
         .tab-btn:hover { color: var(--text-color); }
-        .tab-btn.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
-        
-        .tab-content { display: none; margin-top: 20px;}
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-count {
+            font-size: 0.75rem;
+            background: var(--surface-bg);
+            color: var(--muted-text);
+            padding: 1px 7px;
+            border-radius: 10px;
+        }
+        .tab-btn.active .tab-count {
+            background: rgba(187, 134, 252, 0.2);
+            color: var(--primary);
+        }
+
+        .tab-content { display: none; }
         .tab-content.active { display: block; }
 
         .card {
             background-color: var(--card-bg);
-            border-radius: 8px;
-            padding: 20px;
-            margin-bottom: 20px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
         }
 
-        /* ファイル操作バー (読み込み/保存) */
+        /* ファイル操作バー */
         .file-controls {
             display: flex;
+            flex-wrap: wrap;
             align-items: center;
-            gap: 15px;
+            gap: 10px;
             background-color: #252525;
-            padding: 15px;
+            border: 1px solid var(--border-color);
+            padding: 12px 14px;
             border-radius: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
         }
-        .file-controls input[type="file"] { background: #121212; padding: 6px; border-radius: 4px; color: white; border: 1px solid var(--border-color); }
-        .btn-load { background-color: #444; color: white; }
-        .btn-load:hover { background-color: #555; }
-        
-        .btn-save { background-color: var(--primary); color: #000; font-size: 15px; padding: 8px 24px; margin-left: auto; }
-        .btn-save:hover:not(:disabled) { background-color: #9965f4; }
-        .btn-save:disabled { background-color: #444; color: #888; cursor: not-allowed; }
+        .file-controls input[type="file"] {
+            background: #151515;
+            padding: 6px 8px;
+            border-radius: 6px;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            max-width: 100%;
+            font-size: 0.85rem;
+        }
+        .btn-load { background-color: #3d3d3d; color: #fff; }
+        .btn-load:hover:not(:disabled) { background-color: #4f4f4f; }
 
-        /* テーブル・フォーム周り */
-        .row-item {
-            display: flex; gap: 10px; align-items: center;
-            background-color: #2c2c2c; padding: 10px; border-radius: 6px; margin-bottom: 8px;
+        .btn-save {
+            background-color: var(--primary);
+            color: #111;
+            font-size: 0.92rem;
+            padding: 9px 20px;
+            margin-left: auto;
+        }
+        .btn-save:hover:not(:disabled) { background-color: var(--primary-hover); }
+        .btn-save:disabled { background-color: #3a3a3a; color: #7c7c7c; cursor: not-allowed; }
+
+        .help-text {
+            color: var(--muted-text);
+            font-size: 0.88rem;
+            margin: 0 0 14px;
+        }
+
+        /* ツールバー・検索 */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+        .toolbar-left {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            flex: 1;
+            min-width: 220px;
+        }
+        input, select, button {
+            font-family: inherit;
+            border-radius: 6px;
         }
         input, select {
-            padding: 8px; background: #121212; color: white;
-            border: 1px solid var(--border-color); border-radius: 4px;
+            padding: 8px 10px;
+            background: #151515;
+            color: var(--text-color);
+            border: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            max-width: 100%;
         }
-        
-        /* 読み取り専用インプットのスタイル */
+        input:focus, select:focus {
+            outline: 2px solid var(--primary);
+            outline-offset: 1px;
+        }
         input[readonly] {
-            background-color: #222;
-            color: #888;
-            border-color: #444;
+            background-color: #202020;
+            color: #9a9a9a;
+            border-color: #3a3a3a;
             cursor: default;
         }
-
-        input.error, select.error { border: 2px solid var(--error); outline: none; background-color: rgba(255, 85, 85, 0.1); }
-        
-        .error-msg { color: var(--error); font-size: 0.85em; margin-left: auto; font-weight: bold; }
-        
-        button { padding: 8px 16px; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: all 0.2s;}
-        button.btn-add { background-color: #2e7d32; width: 100%; margin-top: 10px; padding: 12px; color: white; }
-        button.btn-add:hover { background-color: #388e3c; }
-        button.btn-del { background-color: #d32f2f; padding: 8px 12px; color: white; }
-        button.btn-del:hover { background-color: #f44336; }
-
-        /* optgroupのラベルを見やすくする */
-        optgroup {
-            color: var(--primary);
-            font-style: normal;
-            font-weight: bold;
-            background-color: #1a1a1a;
+        input.error, select.error, .picker-btn.error {
+            border: 2px solid var(--error);
+            background-color: rgba(255, 85, 85, 0.12);
         }
-        optgroup option {
-            color: white;
-            background-color: #121212;
-            padding-left: 10px;
+        .error-msg {
+            color: var(--error);
+            font-size: 0.82rem;
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        button {
+            padding: 8px 14px;
+            border: 1px solid transparent;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.88rem;
+            background-color: var(--surface-bg);
+            color: var(--text-color);
+            transition: background-color 0.15s, opacity 0.15s;
+        }
+        button:hover:not(:disabled) { background-color: #3a3a3a; }
+        button:disabled { opacity: 0.45; cursor: not-allowed; }
+        button.btn-add {
+            background-color: #2e7d32;
+            color: #fff;
+            width: 100%;
+            margin-top: 12px;
+            padding: 11px;
+            font-size: 0.95rem;
+        }
+        button.btn-add:hover:not(:disabled) { background-color: #388e3c; }
+        button.btn-del {
+            background-color: rgba(211, 47, 47, 0.2);
+            border-color: rgba(244, 67, 54, 0.45);
+            color: #ff8a80;
+            padding: 7px 11px;
+            flex-shrink: 0;
+        }
+        button.btn-del:hover:not(:disabled) { background-color: #d32f2f; color: #fff; }
+        button.btn-sub {
+            background-color: var(--surface-bg);
+            border-color: var(--border-color);
+            padding: 7px 11px;
+            font-size: 0.82rem;
+        }
+
+        /* 行アイテム */
+        .row-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            background-color: #272727;
+            border: 1px solid #323232;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        .row-index {
+            color: var(--muted-text);
+            font-size: 0.78rem;
+            min-width: 28px;
+            text-align: right;
+        }
+        .picker-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background-color: #151515;
+            border: 1px solid var(--border-color);
+            color: var(--text-color);
+            padding: 8px 10px;
+            text-align: left;
+            font-weight: normal;
+            min-width: 180px;
+        }
+        .picker-btn .role-tag {
+            font-size: 0.74rem;
+            color: var(--primary);
+            background: rgba(187, 134, 252, 0.14);
+            padding: 1px 6px;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        /* 未所持リスト：プレイヤーグループ表示 */
+        .quick-add-box {
+            background: #242424;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+        .quick-add-title {
+            font-size: 0.88rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #ddd;
+        }
+        .quick-add-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .player-group {
+            border: 1px solid var(--border-color);
+            background: #242424;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+        .player-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 10px 14px;
+            background: #2b2b2b;
+            cursor: pointer;
+            user-select: none;
+        }
+        .player-group-header:hover { background: #313131; }
+        .player-group-title {
+            font-weight: bold;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            overflow-wrap: anywhere;
+        }
+        .player-group-body {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .player-group.collapsed .player-group-body { display: none; }
+        .compact-chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .not-owned-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #181818;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 4px 10px;
+            font-size: 0.84rem;
+            max-width: 100%;
+        }
+        .not-owned-chip .chip-role {
+            font-size: 0.72rem;
+            color: var(--muted-text);
+        }
+        .not-owned-chip .chip-hero {
+            overflow-wrap: anywhere;
+        }
+        .not-owned-chip.has-error {
+            border-color: var(--error);
+            background: rgba(255, 85, 85, 0.12);
+        }
+        .not-owned-chip button {
+            background: none;
+            border: none;
+            color: var(--muted-text);
+            padding: 0 2px;
+            font-size: 0.95rem;
+            line-height: 1;
+        }
+        .not-owned-chip button:hover { color: #ff8a80; background: none; }
+
+        /* モーダル（キャラ選択ピッカー） */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 14px;
+        }
+        .modal-content {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            width: 100%;
+            max-width: 640px;
+            max-height: 84vh;
+            overflow-y: auto;
+            padding: 16px;
+        }
+        .modal-header {
+            position: sticky;
+            top: -16px;
+            background: var(--card-bg);
+            padding: 12px 0 10px;
+            margin: -16px 0 12px;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 5;
+        }
+        .role-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin: 8px 0 12px;
+        }
+        .role-tab {
+            padding: 5px 11px;
+            font-size: 0.82rem;
+            border-radius: 16px;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            color: var(--muted-text);
+        }
+        .role-tab.active {
+            background: var(--primary);
+            color: #111;
+            border-color: var(--primary);
+        }
+        .picker-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+        }
+        .picker-card {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 2px;
+            padding: 8px 10px;
+            min-height: 48px;
+            text-align: left;
+            background: var(--surface-bg);
+            border: 1px solid var(--border-color);
+            font-weight: normal;
+            overflow-wrap: anywhere;
+        }
+        .picker-card.selected {
+            border-color: var(--primary);
+            background: rgba(187, 134, 252, 0.18);
+        }
+        .picker-card .sub {
+            font-size: 0.72rem;
+            color: var(--muted-text);
+        }
+        .empty-box {
+            text-align: center;
+            color: var(--muted-text);
+            padding: 18px;
+            font-size: 0.9rem;
         }
     </style>
 </head>
@@ -124,59 +436,132 @@
 <h1>定義ファイル エディタ</h1>
 
 <div class="sticky-header">
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('hero')">List_Hero.js</button>
-        <button class="tab-btn" onclick="switchTab('stage')">List_Stage.js</button>
-        <button class="tab-btn" onclick="switchTab('notOwned')">List_NotOwned.js</button>
+    <div class="tabs" role="tablist">
+        <button type="button" id="tab-btn-hero" class="tab-btn active" onclick="switchTab('hero')">
+            List_Hero.js <span id="count-hero" class="tab-count">0</span>
+        </button>
+        <button type="button" id="tab-btn-stage" class="tab-btn" onclick="switchTab('stage')">
+            List_Stage.js <span id="count-stage" class="tab-count">0</span>
+        </button>
+        <button type="button" id="tab-btn-notOwned" class="tab-btn" onclick="switchTab('notOwned')">
+            List_NotOwned.js <span id="count-notOwned" class="tab-count">0</span>
+        </button>
     </div>
 </div>
 
 <div class="container">
     <div class="card">
+        <!-- List_Hero.js -->
         <div id="tab-hero" class="tab-content active">
             <div class="file-controls">
                 <input type="file" id="file-hero" accept=".js">
-                <button class="btn-load" onclick="loadFile('hero', 'List_Hero.js')">読み込む</button>
-                <button id="save-hero" class="btn-save" onclick="saveFile('hero')" disabled>保存する</button>
+                <button type="button" class="btn-load" onclick="loadFile('hero', 'List_Hero.js')">読み込む</button>
+                <button type="button" id="save-hero" class="btn-save" onclick="saveFile('hero')" disabled>保存する</button>
             </div>
-            <p>使用キャラクターの一覧を定義します。ヒーロー名(英数)はロールごとに自動付与されます。</p>
+            <p class="help-text">使用キャラクターの一覧を定義します。ヒーロー名(英数)はロール変更時に自動採番されます。保存時にロール順・番号順で並び替わります[cite: 2, 5]。</p>
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <input type="search" id="search-hero" placeholder="ヒーロー和名・IDで絞り込み..." oninput="renderHeroList()" style="flex: 1; min-width: 180px;">
+                    <select id="filter-hero-role" onchange="renderHeroList()">
+                        <option value="ALL">全ロール</option>
+                        <option value="ATTACKER">アタッカー</option>
+                        <option value="GUNNER">ガンナー</option>
+                        <option value="SPRINTER">スプリンター</option>
+                        <option value="TANK">タンク</option>
+                    </select>
+                </div>
+            </div>
             <div id="hero-list"></div>
-            <button class="btn-add" onclick="addRow('hero')">＋ ヒーローを追加</button>
+            <button type="button" class="btn-add" onclick="addRow('hero')">＋ ヒーローを追加</button>
         </div>
 
+        <!-- List_Stage.js -->
         <div id="tab-stage" class="tab-content">
             <div class="file-controls">
                 <input type="file" id="file-stage" accept=".js">
-                <button class="btn-load" onclick="loadFile('stage', 'List_Stage.js')">読み込む</button>
-                <button id="save-stage" class="btn-save" onclick="saveFile('stage')" disabled>保存する</button>
+                <button type="button" class="btn-load" onclick="loadFile('stage', 'List_Stage.js')">読み込む</button>
+                <button type="button" id="save-stage" class="btn-save" onclick="saveFile('stage')" disabled>保存する</button>
             </div>
-            <p>対戦ステージの一覧を定義します。対戦人数は2か3を選択してください。</p>
+            <p class="help-text">対戦ステージの一覧を定義します。追加時にモード（2 vs 2 / 3 vs 3）に応じたステージ名（<code>stage_2_xxx</code> / <code>stage_3_xxx</code>）が自動補完されます[cite: 1, 5]。</p>
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <input type="search" id="search-stage" placeholder="ステージ名・和名で絞り込み..." oninput="renderStageList()" style="flex: 1; min-width: 180px;">
+                    <select id="filter-stage-mode" onchange="renderStageList()">
+                        <option value="ALL">全モード</option>
+                        <option value="2">2 vs 2</option>
+                        <option value="3">3 vs 3</option>
+                    </select>
+                </div>
+                <button type="button" class="btn-sub" onclick="renumberStages()">連番を自動振り直し</button>
+            </div>
             <div id="stage-list"></div>
-            <button class="btn-add" onclick="addRow('stage')">＋ ステージを追加</button>
+            <button type="button" class="btn-add" onclick="addRow('stage')">＋ ステージを追加</button>
         </div>
 
+        <!-- List_NotOwned.js -->
         <div id="tab-notOwned" class="tab-content">
             <div class="file-controls">
                 <input type="file" id="file-notOwned" accept=".js">
-                <button class="btn-load" onclick="loadFile('notOwned', 'List_NotOwned.js')">読み込む</button>
-                <button id="save-notOwned" class="btn-save" onclick="saveFile('notOwned')" disabled>保存する</button>
+                <button type="button" class="btn-load" onclick="loadFile('notOwned', 'List_NotOwned.js')">読み込む</button>
+                <button type="button" id="save-notOwned" class="btn-save" onclick="saveFile('notOwned')" disabled>保存する</button>
             </div>
-            <p>参加者ごとに使用不可能なヒーローを定義します。保存時に「参加者→ロール→ヒーロー」の順で自動ソートされます。</p>
+            <p class="help-text">参加者ごとに使用不可能なヒーローを定義します。参加者単位でまとめて表示・追加でき、保存時に「参加者→ロール→ヒーロー」順で自動ソートされます[cite: 3, 5]。</p>
+
+            <div class="quick-add-box">
+                <div class="quick-add-title">未所持ヒーローを追加</div>
+                <div class="quick-add-controls">
+                    <input type="text" id="quick-player-name" list="known-players-datalist" placeholder="参加者和名（例: あいさん）" style="flex: 1; min-width: 180px;">
+                    <datalist id="known-players-datalist"></datalist>
+                    <button type="button" id="quick-hero-btn" class="picker-btn" style="flex: 1; min-width: 200px;" onclick="openHeroPicker('', (h) => setQuickHero(h))">
+                        <span id="quick-hero-label">ヒーローを選択...</span>
+                        <span id="quick-hero-role" class="role-tag" style="display:none;"></span>
+                    </button>
+                    <button type="button" onclick="addQuickNotOwned()" style="background:#2e7d32; color:#fff;">＋ 追加</button>
+                </div>
+                <div id="quick-notOwned-err" class="error-msg" style="margin-top:6px;"></div>
+            </div>
+
+            <div class="toolbar">
+                <div class="toolbar-left">
+                    <input type="search" id="search-notOwned" placeholder="参加者名・ヒーロー名で絞り込み..." oninput="renderNotOwnedList()" style="flex: 1; min-width: 200px;">
+                </div>
+                <div style="display:flex; gap:6px;">
+                    <button type="button" class="btn-sub" onclick="setAllGroupsCollapsed(false)">すべて展開</button>
+                    <button type="button" class="btn-sub" onclick="setAllGroupsCollapsed(true)">すべて折りたたむ</button>
+                </div>
+            </div>
+
             <div id="notOwned-list"></div>
-            <button class="btn-add" onclick="addRow('notOwned')">＋ 使用不可能ヒーローを追加</button>
         </div>
     </div>
 </div>
 
+<!-- キャラ選択ピッカーモーダル -->
+<div id="heroPickerModal" class="modal-overlay" onclick="if(event.target===this) closeHeroPicker()">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>キャラクターを選択</h3>
+            <button type="button" class="btn-sub" onclick="closeHeroPicker()">閉じる</button>
+        </div>
+        <input type="search" id="pickerSearch" placeholder="キャラ名で検索..." oninput="renderPickerCards()" style="width:100%;">
+        <div class="role-tabs" id="pickerRoleTabs">
+            <button type="button" class="role-tab active" data-role="ALL" onclick="setPickerRole('ALL')">すべて</button>
+            <button type="button" class="role-tab" data-role="ATTACKER" onclick="setPickerRole('ATTACKER')">アタッカー</button>
+            <button type="button" class="role-tab" data-role="GUNNER" onclick="setPickerRole('GUNNER')">ガンナー</button>
+            <button type="button" class="role-tab" data-role="SPRINTER" onclick="setPickerRole('SPRINTER')">スプリンター</button>
+            <button type="button" class="role-tab" data-role="TANK" onclick="setPickerRole('TANK')">タンク</button>
+        </div>
+        <div id="pickerGrid" class="picker-grid"></div>
+    </div>
+</div>
+
 <script>
-    // --- データステート ---
     let data = {
         hero: [],
         stage: [],
         notOwned: []
     };
 
-    // 変更フラグ (保存ボタンの制御用)
     let isDirty = {
         hero: false,
         stage: false,
@@ -189,70 +574,120 @@
         { val: 'SPRINTER', label: 'スプリンター' },
         { val: 'TANK', label: 'タンク' }
     ];
-
-    // ソート順定義用
+    const ROLE_MAP = Object.fromEntries(ROLES.map(r => [r.val, r.label]));
     const ROLE_ORDER = { 'ATTACKER': 1, 'GUNNER': 2, 'SPRINTER': 3, 'TANK': 4 };
 
-    // --- 初期化 ---
+    // ピッカー状態
+    let pickerRole = 'ALL';
+    let pickerSelectedName = '';
+    let pickerOnSelect = null;
+    let quickHeroName = '';
+    let collapsedPlayers = new Set();
+
     document.addEventListener('DOMContentLoaded', () => {
-        // 空の状態で数行追加しておく（新規作成用）
-        if(data.hero.length === 0) { addRow('hero'); isDirty.hero = false; }
-        if(data.stage.length === 0) { addRow('stage'); isDirty.stage = false; }
-        
-        renderHeroList();
-        renderStageList();
-        renderNotOwnedList();
+        if (data.hero.length === 0) {
+            addRow('hero', false);
+            isDirty.hero = false;
+        }
+        if (data.stage.length === 0) {
+            addRow('stage', false);
+            isDirty.stage = false;
+        }
+        renderAll();
         updateSaveButtons();
     });
 
-    // --- タブ切り替え ---
+    window.addEventListener('beforeunload', (e) => {
+        if (isDirty.hero || isDirty.stage || isDirty.notOwned) {
+            e.preventDefault();
+            e.returnValue = '';
+        }
+    });
+
+    function hasAnyDirty() {
+        return isDirty.hero || isDirty.stage || isDirty.notOwned;
+    }
+
     function switchTab(tabId) {
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
-        
-        event.target.classList.add('active');
+
+        document.getElementById('tab-btn-' + tabId).classList.add('active');
         document.getElementById('tab-' + tabId).classList.add('active');
-        
-        // 別のタブへ移動した際、画面トップへ少しスクロール調整
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // --- ヒーロー名の自動生成処理 ---
-    function generateHeroName(role) {
-        let max = 0;
-        const prefix = role + '_';
-        
-        // 既存のヒーローから同ロールの最大連番を検索
-        data.hero.forEach(h => {
-            if (h.name && h.name.startsWith(prefix)) {
-                const numPart = h.name.substring(prefix.length);
-                const num = parseInt(numPart, 10);
-                if (!isNaN(num) && num > max) {
-                    max = num;
-                }
-            }
-        });
-        
-        let nextNum = max + 1;
-        let newName = prefix + String(nextNum).padStart(3, '0');
-        
-        // 念のための重複チェック
-        const isExists = (name) => data.hero.some(h => h.name === name);
-        while (isExists(newName)) {
-            nextNum++;
-            newName = prefix + String(nextNum).padStart(3, '0');
-        }
-        return newName;
+    function updateCounts() {
+        document.getElementById('count-hero').textContent = data.hero.length;
+        document.getElementById('count-stage').textContent = data.stage.length;
+        document.getElementById('count-notOwned').textContent = data.notOwned.length;
     }
 
-    // --- ファイル読み込み処理 (個別) ---
+    function renderAll() {
+        renderHeroList();
+        renderStageList();
+        renderNotOwnedList();
+        updateCounts();
+    }
+
+    // --- 自動採番ロジック ---
+    function generateHeroName(role, excludeIndex = -1) {
+        let max = 0;
+        const prefix = (role || 'ATTACKER') + '_';
+        data.hero.forEach((h, idx) => {
+            if (idx === excludeIndex) return;
+            if (h.name && h.name.startsWith(prefix)) {
+                const num = parseInt(h.name.substring(prefix.length), 10);
+                if (!isNaN(num) && num > max) max = num;
+            }
+        });
+        let nextNum = max + 1;
+        let candidate = `${prefix}${String(nextNum).padStart(3, '0')}`;
+        while (data.hero.some((h, idx) => idx !== excludeIndex && h.name === candidate)) {
+            nextNum++;
+            candidate = `${prefix}${String(nextNum).padStart(3, '0')}`;
+        }
+        return candidate;
+    }
+
+    function generateStageName(mode, excludeIndex = -1) {
+        const m = parseInt(mode, 10) === 3 ? 3 : 2;
+        let max = 0;
+        const prefix = `stage_${m}_`;
+        data.stage.forEach((s, idx) => {
+            if (idx === excludeIndex) return;
+            if (s.name && s.name.startsWith(prefix)) {
+                const num = parseInt(s.name.substring(prefix.length), 10);
+                if (!isNaN(num) && num > max) max = num;
+            }
+        });
+        let nextNum = max + 1;
+        let candidate = `${prefix}${String(nextNum).padStart(3, '0')}`;
+        while (data.stage.some((s, idx) => idx !== excludeIndex && s.name === candidate)) {
+            nextNum++;
+            candidate = `${prefix}${String(nextNum).padStart(3, '0')}`;
+        }
+        return candidate;
+    }
+
+    function renumberStages() {
+        const counters = { 2: 0, 3: 0 };
+        data.stage.forEach(s => {
+            const m = parseInt(s.mode, 10) === 3 ? 3 : 2;
+            counters[m] += 1;
+            s.name = `stage_${m}_${String(counters[m]).padStart(3, '0')}`;
+        });
+        markDirty('stage');
+        renderStageList();
+    }
+
+    // --- ファイル読み込み ---
     function loadFile(type, expectedFileName) {
         const fileInput = document.getElementById(`file-${type}`);
-        if (fileInput.files.length === 0) {
+        if (!fileInput.files || fileInput.files.length === 0) {
             alert('ファイルが選択されていません。');
             return;
         }
-
         const file = fileInput.files[0];
         if (file.name !== expectedFileName) {
             if (!confirm(`選択されたファイル名が「${expectedFileName}」ではありません。\n読み込みを続行しますか？`)) {
@@ -262,31 +697,33 @@
 
         const reader = new FileReader();
         reader.onload = (e) => {
-            const text = e.target.result;
             try {
-                const match = text.match(/=\s*(\[[\s\S]*\])\s*;/);
-                if (match) {
-                    const parsedArray = new Function('return ' + match[1])();
-                    data[type] = parsedArray;
-                    
-                    isDirty[type] = false;
-                    
-                    if(type === 'hero') { 
-                        // 読み込み時、名前が空のデータがあれば自動付与を試みる
-                        data.hero.forEach(h => {
-                            if (!h.name) h.name = generateHeroName(h.role || 'ATTACKER');
-                        });
-                        renderHeroList(); 
-                        renderNotOwnedList(); 
-                    }
-                    if(type === 'stage') renderStageList();
-                    if(type === 'notOwned') renderNotOwnedList();
-                    
-                    updateSaveButtons();
-                    // ポップアップを出さないようアラートを削除
-                } else {
-                    alert('ファイルの解析に失敗しました。フォーマットが正しいか確認してください。');
+                const text = e.target.result;
+                const match = text.match(/=\s*(\[[\s\S]*\])\s*;?/);
+                if (!match) {
+                    alert('ファイルの解析に失敗しました。フォーマットを確認してください。');
+                    return;
                 }
+                const parsedArray = new Function('return ' + match[1])();
+                if (!Array.isArray(parsedArray)) {
+                    alert('配列データとして読み込めませんでした。');
+                    return;
+                }
+                data[type] = parsedArray;
+                if (type === 'hero') {
+                    data.hero.forEach((h, idx) => {
+                        if (!h.name) h.name = generateHeroName(h.role || 'ATTACKER', idx);
+                    });
+                }
+                if (type === 'stage') {
+                    data.stage.forEach((s, idx) => {
+                        if (!s.name) s.name = generateStageName(s.mode || 2, idx);
+                    });
+                }
+                isDirty[type] = false;
+                clearErrors(type);
+                renderAll();
+                updateSaveButtons();
             } catch (err) {
                 console.error('パースエラー:', err);
                 alert('読み込み中にエラーが発生しました。');
@@ -295,79 +732,420 @@
         reader.readAsText(file);
     }
 
-    // --- 描画・UI更新処理 ---
+    // --- 描画：ヒーロー ---
     function renderHeroList() {
         const container = document.getElementById('hero-list');
+        const keyword = (document.getElementById('search-hero')?.value || '').trim().toLowerCase();
+        const roleFilter = document.getElementById('filter-hero-role')?.value || 'ALL';
         container.innerHTML = '';
+
+        let shown = 0;
         data.hero.forEach((item, index) => {
+            const matchRole = roleFilter === 'ALL' || item.role === roleFilter;
+            const matchKey = !keyword ||
+                (item.jp_name || '').toLowerCase().includes(keyword) ||
+                (item.name || '').toLowerCase().includes(keyword);
+            if (!matchRole || !matchKey) return;
+            shown++;
+
             const div = document.createElement('div');
             div.className = 'row-item';
-            div.innerHTML = `
-                <select onchange="markDirty('hero'); updateData('hero', ${index}, 'role', this.value)" id="hero-role-${index}">
-                    ${ROLES.map(r => `<option value="${r.val}" ${item.role === r.val ? 'selected' : ''}>${r.label}</option>`).join('')}
-                </select>
-                <input type="text" placeholder="ヒーロー名 (自動付与)" value="${item.name || ''}" id="hero-name-${index}" readonly title="ロールに基づいて自動設定されます">
-                <input type="text" placeholder="ヒーロー和名" value="${item.jp_name || ''}" onchange="markDirty('hero'); updateData('hero', ${index}, 'jp_name', this.value)" id="hero-jp_name-${index}" style="flex-grow:1;">
-                <span class="error-msg" id="hero-err-${index}"></span>
-                <button class="btn-del" onclick="deleteRow('hero', ${index})">削除</button>
-            `;
+
+            const idxSpan = document.createElement('span');
+            idxSpan.className = 'row-index';
+            idxSpan.textContent = `#${index + 1}`;
+
+            const roleSel = document.createElement('select');
+            roleSel.id = `hero-role-${index}`;
+            ROLES.forEach(r => {
+                const opt = document.createElement('option');
+                opt.value = r.val;
+                opt.textContent = r.label;
+                if (item.role === r.val) opt.selected = true;
+                roleSel.appendChild(opt);
+            });
+            roleSel.onchange = () => {
+                data.hero[index].role = roleSel.value;
+                data.hero[index].name = generateHeroName(roleSel.value, index);
+                markDirty('hero');
+                renderHeroList();
+                renderNotOwnedList();
+            };
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.id = `hero-name-${index}`;
+            nameInput.value = item.name || '';
+            nameInput.readOnly = true;
+            nameInput.title = 'ロール変更時に自動付与されます';
+            nameInput.style.width = '145px';
+
+            const jpInput = document.createElement('input');
+            jpInput.type = 'text';
+            jpInput.id = `hero-jp_name-${index}`;
+            jpInput.placeholder = 'ヒーロー和名';
+            jpInput.value = item.jp_name || '';
+            jpInput.style.flex = '1';
+            jpInput.style.minWidth = '160px';
+            jpInput.onchange = () => {
+                data.hero[index].jp_name = jpInput.value;
+                markDirty('hero');
+                renderNotOwnedList();
+            };
+
+            const errSpan = document.createElement('span');
+            errSpan.className = 'error-msg';
+            errSpan.id = `hero-err-${index}`;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-del';
+            delBtn.textContent = '削除';
+            delBtn.onclick = () => deleteRow('hero', index);
+
+            div.append(idxSpan, roleSel, nameInput, jpInput, errSpan, delBtn);
             container.appendChild(div);
         });
+
+        if (shown === 0) {
+            container.innerHTML = '<div class="empty-box">表示するヒーローがありません。「＋ ヒーローを追加」から追加できます。</div>';
+        }
+        updateCounts();
     }
 
+    // --- 描画：ステージ ---
     function renderStageList() {
         const container = document.getElementById('stage-list');
+        const keyword = (document.getElementById('search-stage')?.value || '').trim().toLowerCase();
+        const modeFilter = document.getElementById('filter-stage-mode')?.value || 'ALL';
         container.innerHTML = '';
+
+        let shown = 0;
         data.stage.forEach((item, index) => {
+            const m = parseInt(item.mode, 10) === 3 ? 3 : 2;
+            const matchMode = modeFilter === 'ALL' || String(m) === modeFilter;
+            const matchKey = !keyword ||
+                (item.jp_name || '').toLowerCase().includes(keyword) ||
+                (item.name || '').toLowerCase().includes(keyword);
+            if (!matchMode || !matchKey) return;
+            shown++;
+
             const div = document.createElement('div');
             div.className = 'row-item';
-            div.innerHTML = `
-                <select onchange="markDirty('stage'); updateData('stage', ${index}, 'mode', parseInt(this.value))" id="stage-mode-${index}">
-                    <option value="2" ${item.mode === 2 ? 'selected' : ''}>2 vs 2</option>
-                    <option value="3" ${item.mode === 3 ? 'selected' : ''}>3 vs 3</option>
-                </select>
-                <input type="text" placeholder="ステージ名 (英数)" value="${item.name || ''}" onchange="markDirty('stage'); updateData('stage', ${index}, 'name', this.value)" id="stage-name-${index}">
-                <input type="text" placeholder="ステージ和名" value="${item.jp_name || ''}" onchange="markDirty('stage'); updateData('stage', ${index}, 'jp_name', this.value)" id="stage-jp_name-${index}" style="flex-grow:1;">
-                <span class="error-msg" id="stage-err-${index}"></span>
-                <button class="btn-del" onclick="deleteRow('stage', ${index})">削除</button>
-            `;
+
+            const idxSpan = document.createElement('span');
+            idxSpan.className = 'row-index';
+            idxSpan.textContent = `#${index + 1}`;
+
+            const modeSel = document.createElement('select');
+            modeSel.id = `stage-mode-${index}`;
+            [2, 3].forEach(val => {
+                const opt = document.createElement('option');
+                opt.value = String(val);
+                opt.textContent = `${val} vs ${val}`;
+                if (m === val) opt.selected = true;
+                modeSel.appendChild(opt);
+            });
+            modeSel.onchange = () => {
+                const newMode = parseInt(modeSel.value, 10);
+                data.stage[index].mode = newMode;
+                data.stage[index].name = generateStageName(newMode, index);
+                markDirty('stage');
+                renderStageList();
+            };
+
+            const nameInput = document.createElement('input');
+            nameInput.type = 'text';
+            nameInput.id = `stage-name-${index}`;
+            nameInput.placeholder = 'ステージ名 (英数)';
+            nameInput.value = item.name || '';
+            nameInput.style.width = '150px';
+            nameInput.onchange = () => {
+                data.stage[index].name = nameInput.value.trim();
+                markDirty('stage');
+            };
+
+            const jpInput = document.createElement('input');
+            jpInput.type = 'text';
+            jpInput.id = `stage-jp_name-${index}`;
+            jpInput.placeholder = 'ステージ和名';
+            jpInput.value = item.jp_name || '';
+            jpInput.style.flex = '1';
+            jpInput.style.minWidth = '180px';
+            jpInput.onchange = () => {
+                data.stage[index].jp_name = jpInput.value;
+                markDirty('stage');
+            };
+
+            const errSpan = document.createElement('span');
+            errSpan.className = 'error-msg';
+            errSpan.id = `stage-err-${index}`;
+
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.className = 'btn-del';
+            delBtn.textContent = '削除';
+            delBtn.onclick = () => deleteRow('stage', index);
+
+            div.append(idxSpan, modeSel, nameInput, jpInput, errSpan, delBtn);
             container.appendChild(div);
         });
+
+        if (shown === 0) {
+            container.innerHTML = '<div class="empty-box">表示するステージがありません。「＋ ステージを追加」から追加できます。</div>';
+        }
+        updateCounts();
+    }
+
+    // --- 未所持リスト：クイック追加＆プレイヤーグループ描画 ---
+    function setQuickHero(heroObj) {
+        quickHeroName = heroObj ? heroObj.name : '';
+        const label = document.getElementById('quick-hero-label');
+        const roleTag = document.getElementById('quick-hero-role');
+        if (heroObj) {
+            label.textContent = heroObj.jp_name;
+            roleTag.textContent = ROLE_MAP[heroObj.role] || heroObj.role;
+            roleTag.style.display = 'inline-block';
+        } else {
+            label.textContent = 'ヒーローを選択...';
+            roleTag.style.display = 'none';
+        }
+        document.getElementById('quick-notOwned-err').textContent = '';
+    }
+
+    function addQuickNotOwned() {
+        const playerInput = document.getElementById('quick-player-name');
+        const errEl = document.getElementById('quick-notOwned-err');
+        const playerName = playerInput.value.trim();
+
+        if (!playerName) {
+            errEl.textContent = '参加者和名を入力してください。';
+            return;
+        }
+        if (!quickHeroName) {
+            errEl.textContent = 'ヒーローを選択してください。';
+            return;
+        }
+        const exists = data.notOwned.some(n => n.player_jp_name === playerName && n.hero_name === quickHeroName);
+        if (exists) {
+            errEl.textContent = `${playerName} にはすでに同じヒーローが登録されています。`;
+            return;
+        }
+
+        data.notOwned.push({ player_jp_name: playerName, hero_name: quickHeroName });
+        collapsedPlayers.delete(playerName);
+        errEl.textContent = '';
+        setQuickHero(null);
+        markDirty('notOwned');
+        renderNotOwnedList();
+    }
+
+    function setAllGroupsCollapsed(collapsed) {
+        const players = new Set(data.notOwned.map(n => n.player_jp_name || '（未入力）'));
+        if (collapsed) {
+            collapsedPlayers = players;
+        } else {
+            collapsedPlayers.clear();
+        }
+        renderNotOwnedList();
     }
 
     function renderNotOwnedList() {
         const container = document.getElementById('notOwned-list');
+        const keyword = (document.getElementById('search-notOwned')?.value || '').trim().toLowerCase();
         container.innerHTML = '';
-        
-        // optgroupを使ってロールごとにヒーローをまとめる
-        let heroOptions = '<option value="">-- ヒーローを選択 --</option>';
-        ROLES.forEach(r => {
-            const heroesInRole = data.hero.filter(h => h.role === r.val && h.name && h.jp_name);
-            if (heroesInRole.length > 0) {
-                heroOptions += `<optgroup label="■ ${r.label}">`;
-                heroesInRole.forEach(h => {
-                    heroOptions += `<option value="${h.name}">${h.jp_name}</option>`;
-                });
-                heroOptions += `</optgroup>`;
-            }
+
+        // 参加者候補リスト更新
+        const datalist = document.getElementById('known-players-datalist');
+        const uniquePlayers = [...new Set(data.notOwned.map(n => n.player_jp_name).filter(Boolean))];
+        datalist.innerHTML = uniquePlayers.map(p => `<option value="${escapeAttr(p)}"></option>`).join('');
+
+        // グループ化（元のインデックスを保持）
+        const groups = new Map();
+        data.notOwned.forEach((item, originalIndex) => {
+            const pName = (item.player_jp_name || '').trim() || '（参加者名未入力）';
+            const hero = data.hero.find(h => h.name === item.hero_name);
+            const heroLabel = hero ? hero.jp_name : (item.hero_name || '未選択');
+            const roleLabel = hero ? (ROLE_MAP[hero.role] || hero.role) : '';
+
+            const matchKey = !keyword ||
+                pName.toLowerCase().includes(keyword) ||
+                heroLabel.toLowerCase().includes(keyword) ||
+                roleLabel.toLowerCase().includes(keyword);
+
+            if (!matchKey) return;
+            if (!groups.has(pName)) groups.set(pName, []);
+            groups.get(pName).push({ item, originalIndex, hero, heroLabel, roleLabel });
         });
 
-        data.notOwned.forEach((item, index) => {
-            const div = document.createElement('div');
-            div.className = 'row-item';
-            div.innerHTML = `
-                <input type="text" placeholder="参加者和名" value="${item.player_jp_name || ''}" onchange="markDirty('notOwned'); updateData('notOwned', ${index}, 'player_jp_name', this.value)" id="notOwned-player_jp_name-${index}">
-                <select onchange="markDirty('notOwned'); updateData('notOwned', ${index}, 'hero_name', this.value)" id="notOwned-hero_name-${index}" style="flex-grow:1;">
-                    ${heroOptions}
-                </select>
-                <span class="error-msg" id="notOwned-err-${index}"></span>
-                <button class="btn-del" onclick="deleteRow('notOwned', ${index})">削除</button>
-            `;
-            container.appendChild(div);
-            
-            if(item.hero_name) {
-                document.getElementById(`notOwned-hero_name-${index}`).value = item.hero_name;
-            }
+        if (groups.size === 0) {
+            container.innerHTML = '<div class="empty-box">該当する未所持データがありません。上のフォームから追加してください。</div>';
+            updateCounts();
+            return;
+        }
+
+        groups.forEach((entries, pName) => {
+            const groupDiv = document.createElement('div');
+            const isCollapsed = collapsedPlayers.has(pName);
+            groupDiv.className = `player-group ${isCollapsed ? 'collapsed' : ''}`;
+
+            const header = document.createElement('div');
+            header.className = 'player-group-header';
+            header.onclick = () => {
+                if (collapsedPlayers.has(pName)) collapsedPlayers.delete(pName);
+                else collapsedPlayers.add(pName);
+                renderNotOwnedList();
+            };
+
+            const title = document.createElement('div');
+            title.className = 'player-group-title';
+            const arrow = document.createElement('span');
+            arrow.textContent = isCollapsed ? '▶' : '▼';
+            arrow.style.fontSize = '0.78rem';
+            arrow.style.color = 'var(--muted-text)';
+
+            const nameSpan = document.createElement('span');
+            nameSpan.textContent = pName;
+
+            const badge = document.createElement('span');
+            badge.className = 'tab-count';
+            badge.textContent = `${entries.length}件`;
+
+            title.append(arrow, nameSpan, badge);
+
+            const headerActions = document.createElement('div');
+            headerActions.style.display = 'flex';
+            headerActions.style.gap = '6px';
+            headerActions.onclick = (e) => e.stopPropagation();
+
+            const quickForPlayerBtn = document.createElement('button');
+            quickForPlayerBtn.type = 'button';
+            quickForPlayerBtn.className = 'btn-sub';
+            quickForPlayerBtn.textContent = '＋この人に追加';
+            quickForPlayerBtn.onclick = () => {
+                document.getElementById('quick-player-name').value = pName === '（参加者名未入力）' ? '' : pName;
+                openHeroPicker('', (h) => {
+                    setQuickHero(h);
+                    addQuickNotOwned();
+                });
+            };
+
+            headerActions.appendChild(quickForPlayerBtn);
+            header.append(title, headerActions);
+
+            const body = document.createElement('div');
+            body.className = 'player-group-body';
+
+            const chipRow = document.createElement('div');
+            chipRow.className = 'compact-chip-row';
+
+            entries.forEach(({ originalIndex, hero, heroLabel, roleLabel }) => {
+                const chip = document.createElement('div');
+                chip.className = 'not-owned-chip';
+                chip.id = `notOwned-chip-${originalIndex}`;
+
+                if (roleLabel) {
+                    const rSpan = document.createElement('span');
+                    rSpan.className = 'chip-role';
+                    rSpan.textContent = `[${roleLabel}]`;
+                    chip.appendChild(rSpan);
+                }
+
+                const hSpan = document.createElement('span');
+                hSpan.className = 'chip-hero';
+                hSpan.textContent = heroLabel;
+                chip.appendChild(hSpan);
+
+                const changeBtn = document.createElement('button');
+                changeBtn.type = 'button';
+                changeBtn.title = 'ヒーローを変更';
+                changeBtn.textContent = '✎';
+                changeBtn.onclick = () => {
+                    openHeroPicker(hero ? hero.name : '', (selected) => {
+                        data.notOwned[originalIndex].hero_name = selected.name;
+                        markDirty('notOwned');
+                        renderNotOwnedList();
+                    });
+                };
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.title = '削除';
+                delBtn.textContent = '×';
+                delBtn.onclick = () => deleteRow('notOwned', originalIndex);
+
+                chip.append(changeBtn, delBtn);
+                chipRow.appendChild(chip);
+            });
+
+            body.appendChild(chipRow);
+            groupDiv.append(header, body);
+            container.appendChild(groupDiv);
+        });
+
+        updateCounts();
+    }
+
+    // --- キャラ選択ピッカーモーダル ---
+    function openHeroPicker(currentName, onSelect) {
+        pickerSelectedName = currentName || '';
+        pickerOnSelect = onSelect;
+        pickerRole = 'ALL';
+        document.getElementById('pickerSearch').value = '';
+        document.querySelectorAll('#pickerRoleTabs .role-tab').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.role === 'ALL');
+        });
+        renderPickerCards();
+        document.getElementById('heroPickerModal').style.display = 'flex';
+        setTimeout(() => document.getElementById('pickerSearch').focus(), 40);
+    }
+
+    function closeHeroPicker() {
+        document.getElementById('heroPickerModal').style.display = 'none';
+    }
+
+    function setPickerRole(role) {
+        pickerRole = role;
+        document.querySelectorAll('#pickerRoleTabs .role-tab').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.role === role);
+        });
+        renderPickerCards();
+    }
+
+    function renderPickerCards() {
+        const keyword = (document.getElementById('pickerSearch')?.value || '').trim().toLowerCase();
+        const grid = document.getElementById('pickerGrid');
+        grid.innerHTML = '';
+
+        const validHeroes = data.hero.filter(h => h.name && h.jp_name);
+        const filtered = validHeroes.filter(h => {
+            const matchRole = pickerRole === 'ALL' || h.role === pickerRole;
+            const matchKey = !keyword ||
+                h.jp_name.toLowerCase().includes(keyword) ||
+                h.name.toLowerCase().includes(keyword);
+            return matchRole && matchKey;
+        });
+
+        if (filtered.length === 0) {
+            grid.innerHTML = '<div class="empty-box" style="grid-column:1/-1;">該当するヒーローが見つかりません。</div>';
+            return;
+        }
+
+        filtered.forEach(h => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = `picker-card ${h.name === pickerSelectedName ? 'selected' : ''}`;
+            const nameEl = document.createElement('span');
+            nameEl.textContent = h.jp_name;
+            const subEl = document.createElement('span');
+            subEl.className = 'sub';
+            subEl.textContent = ROLE_MAP[h.role] || h.role;
+            btn.append(nameEl, subEl);
+            btn.onclick = () => {
+                if (pickerOnSelect) pickerOnSelect(h);
+                closeHeroPicker();
+            };
+            grid.appendChild(btn);
         });
     }
 
@@ -385,161 +1163,152 @@
     }
 
     function clearErrors(type) {
-        document.querySelectorAll(`#tab-${type} input, #tab-${type} select`).forEach(el => el.classList.remove('error'));
+        document.querySelectorAll(`#tab-${type} input, #tab-${type} select, #tab-${type} .picker-btn`).forEach(el => el.classList.remove('error'));
         document.querySelectorAll(`#tab-${type} .error-msg`).forEach(el => el.textContent = '');
+        document.querySelectorAll(`#tab-${type} .not-owned-chip`).forEach(el => el.classList.remove('has-error'));
     }
 
-    function updateData(type, index, key, value) {
-        data[type][index][key] = value;
-        
+    function addRow(type, shouldMarkDirty = true) {
         if (type === 'hero') {
-            if (key === 'role') {
-                // ロールが変更された場合、ID(名前)を自動で再計算する
-                data.hero[index].name = generateHeroName(value);
-                renderHeroList();
-            }
-            // ヒーロー情報が変更された場合は未所持リストのプルダウンに反映させる
-            renderNotOwnedList(); 
+            const role = 'ATTACKER';
+            data.hero.push({ role, name: generateHeroName(role), jp_name: '' });
+            if (shouldMarkDirty) markDirty('hero');
+            renderHeroList();
+            renderNotOwnedList();
+        } else if (type === 'stage') {
+            const mode = 2;
+            data.stage.push({ mode, name: generateStageName(mode), jp_name: '' });
+            if (shouldMarkDirty) markDirty('stage');
+            renderStageList();
+        } else if (type === 'notOwned') {
+            data.notOwned.push({ player_jp_name: '', hero_name: '' });
+            if (shouldMarkDirty) markDirty('notOwned');
+            renderNotOwnedList();
         }
-    }
-
-    function addRow(type) {
-        if (type === 'hero') {
-            const defaultRole = 'ATTACKER';
-            // 新規追加時にも名前を自動生成
-            data.hero.push({ role: defaultRole, name: generateHeroName(defaultRole), jp_name: '' });
-        }
-        if (type === 'stage') data.stage.push({ mode: 2, name: '', jp_name: '' });
-        if (type === 'notOwned') data.notOwned.push({ player_jp_name: '', hero_name: '' });
-        
-        markDirty(type);
-        if (type === 'hero') renderHeroList();
-        if (type === 'stage') renderStageList();
-        if (type === 'notOwned') renderNotOwnedList();
     }
 
     function deleteRow(type, index) {
         data[type].splice(index, 1);
         markDirty(type);
-        if (type === 'hero') { renderHeroList(); renderNotOwnedList(); }
-        if (type === 'stage') renderStageList();
-        if (type === 'notOwned') renderNotOwnedList();
+        if (type === 'hero') {
+            renderHeroList();
+            renderNotOwnedList();
+        } else if (type === 'stage') {
+            renderStageList();
+        } else if (type === 'notOwned') {
+            renderNotOwnedList();
+        }
     }
 
-    // --- 保存時のバリデーション ---
+    // --- バリデーション ---
     function validateFile(type) {
         let hasError = false;
         clearErrors(type);
 
         if (type === 'hero') {
-            const heroNames = [];
+            const seen = new Set();
             data.hero.forEach((h, i) => {
-                let err = [];
-                // 自動生成により未入力は発生しない想定だが念のためチェック
-                if (!h.name) { err.push('名(英数)未入力'); document.getElementById(`hero-name-${i}`).classList.add('error'); }
-                else if (heroNames.includes(h.name)) { err.push('名(英数)重複'); document.getElementById(`hero-name-${i}`).classList.add('error'); }
-                if (!h.jp_name) { err.push('和名未入力'); document.getElementById(`hero-jp_name-${i}`).classList.add('error'); }
-                
-                if (h.name) heroNames.push(h.name);
-                if (err.length > 0) {
-                    document.getElementById(`hero-err-${i}`).textContent = err.join(', ');
+                const errs = [];
+                if (!h.name) errs.push('ID未入力');
+                else if (seen.has(h.name)) errs.push('ID重複');
+                if (!(h.jp_name || '').trim()) errs.push('和名未入力');
+                if (h.name) seen.add(h.name);
+
+                if (errs.length > 0) {
                     hasError = true;
+                    const errEl = document.getElementById(`hero-err-${i}`);
+                    if (errEl) errEl.textContent = errs.join(', ');
+                    const jpEl = document.getElementById(`hero-jp_name-${i}`);
+                    if (jpEl && !(h.jp_name || '').trim()) jpEl.classList.add('error');
                 }
             });
-        } 
-        else if (type === 'stage') {
-            const stageNames = [];
+        } else if (type === 'stage') {
+            const seen = new Set();
             data.stage.forEach((s, i) => {
-                let err = [];
-                if (!s.name) { err.push('名(英数)未入力'); document.getElementById(`stage-name-${i}`).classList.add('error'); }
-                else if (stageNames.includes(s.name)) { err.push('名(英数)重複'); document.getElementById(`stage-name-${i}`).classList.add('error'); }
-                if (!s.jp_name) { err.push('和名未入力'); document.getElementById(`stage-jp_name-${i}`).classList.add('error'); }
-                
-                if (s.name) stageNames.push(s.name);
-                if (err.length > 0) {
-                    document.getElementById(`stage-err-${i}`).textContent = err.join(', ');
+                const errs = [];
+                const sName = (s.name || '').trim();
+                const sJp = (s.jp_name || '').trim();
+                if (!sName) errs.push('ステージ名未入力');
+                else if (seen.has(sName)) errs.push('ステージ名重複');
+                if (!sJp) errs.push('和名未入力');
+                if (sName) seen.add(sName);
+
+                if (errs.length > 0) {
                     hasError = true;
+                    const errEl = document.getElementById(`stage-err-${i}`);
+                    if (errEl) errEl.textContent = errs.join(', ');
+                    const nEl = document.getElementById(`stage-name-${i}`);
+                    const jEl = document.getElementById(`stage-jp_name-${i}`);
+                    if (nEl && (!sName || seen.has(sName))) nEl.classList.add('error');
+                    if (jEl && !sJp) jEl.classList.add('error');
                 }
             });
-        } 
-        else if (type === 'notOwned') {
-            const validHeroNames = data.hero.map(h => h.name).filter(n => n);
+        } else if (type === 'notOwned') {
+            const validHeroNames = new Set(data.hero.map(h => h.name).filter(Boolean));
             data.notOwned.forEach((n, i) => {
-                let err = [];
-                if (!n.player_jp_name) { err.push('参加者名未入力'); document.getElementById(`notOwned-player_jp_name-${i}`).classList.add('error'); }
-                if (!n.hero_name) { err.push('ヒーロー未選択'); document.getElementById(`notOwned-hero_name-${i}`).classList.add('error'); }
-                else if (!validHeroNames.includes(n.hero_name)) { 
-                    err.push('存在しないヒーロー指定'); 
-                    document.getElementById(`notOwned-hero_name-${i}`).classList.add('error'); 
-                }
-                
-                if (err.length > 0) {
-                    document.getElementById(`notOwned-err-${i}`).textContent = err.join(', ');
+                const pName = (n.player_jp_name || '').trim();
+                const hName = (n.hero_name || '').trim();
+                const invalid = !pName || !hName || !validHeroNames.has(hName);
+                if (invalid) {
                     hasError = true;
+                    const chip = document.getElementById(`notOwned-chip-${i}`);
+                    if (chip) chip.classList.add('has-error');
                 }
             });
+            if (hasError) {
+                document.getElementById('quick-notOwned-err').textContent = '赤枠の未所持データに不備（参加者未入力・ヒーロー未選択・存在しないヒーロー）があります。';
+            }
         }
 
         return !hasError;
     }
 
-    // --- ファイル保存 (ダウンロード) ---
+    // --- 保存（ダウンロード） ---
     function saveFile(type) {
         if (!validateFile(type)) {
-            alert('入力エラーがあります。赤枠の箇所を修正してから再度保存してください。');
+            alert('入力エラーがあります。赤枠やエラー表示を確認してから再度保存してください。');
             return;
         }
 
         if (type === 'hero') {
-            // ロール順、ヒーロー名順でソート
             data.hero.sort((a, b) => {
-                const roleDiff = (ROLE_ORDER[a.role] || 99) - (ROLE_ORDER[b.role] || 99);
-                if (roleDiff !== 0) return roleDiff;
+                const rDiff = (ROLE_ORDER[a.role] || 99) - (ROLE_ORDER[b.role] || 99);
+                if (rDiff !== 0) return rDiff;
                 return (a.name || '').localeCompare(b.name || '');
             });
-            renderHeroList(); // 画面にもソート順を反映
+            renderHeroList();
             downloadJS('List_Hero.js', 'LIST_HERO', data.hero);
-        }
-        else if (type === 'stage') {
+        } else if (type === 'stage') {
             downloadJS('List_Stage.js', 'LIST_STAGE', data.stage);
-        }
-        else if (type === 'notOwned') {
-            // 参加者、ロール、ヒーロー名の順でソート
+        } else if (type === 'notOwned') {
             data.notOwned.sort((a, b) => {
                 const pA = a.player_jp_name || '';
                 const pB = b.player_jp_name || '';
-                if (pA !== pB) return pA.localeCompare(pB, 'ja'); // 日本語の辞書順
-                
+                if (pA !== pB) return pA.localeCompare(pB, 'ja');
+
                 const getRole = (hName) => {
                     const hero = data.hero.find(x => x.name === hName);
                     return hero ? hero.role : 'ZZZ';
                 };
-                const rA = getRole(a.hero_name);
-                const rB = getRole(b.hero_name);
-                
-                const roleDiff = (ROLE_ORDER[rA] || 99) - (ROLE_ORDER[rB] || 99);
-                if (roleDiff !== 0) return roleDiff;
-                
+                const rDiff = (ROLE_ORDER[getRole(a.hero_name)] || 99) - (ROLE_ORDER[getRole(b.hero_name)] || 99);
+                if (rDiff !== 0) return rDiff;
                 return (a.hero_name || '').localeCompare(b.hero_name || '');
             });
-            renderNotOwnedList(); // 画面にもソート順を反映
+            renderNotOwnedList();
             downloadJS('List_NotOwned.js', 'LIST_NOT_OWNED', data.notOwned);
         }
-        
+
         isDirty[type] = false;
         updateSaveButtons();
-        
+
         const btn = document.getElementById(`save-${type}`);
         const originalText = btn.textContent;
-        const originalBg = btn.style.backgroundColor;
-        
         btn.textContent = '保存しました！';
         btn.style.backgroundColor = 'var(--success)';
         btn.style.color = '#000';
-        
         setTimeout(() => {
             btn.textContent = originalText;
-            btn.style.backgroundColor = originalBg;
+            btn.style.backgroundColor = '';
             btn.style.color = '';
         }, 2000);
     }
@@ -547,7 +1316,6 @@
     function downloadJS(filename, constName, arrayData) {
         const jsonStr = JSON.stringify(arrayData, null, 4);
         const content = `const ${constName} = ${jsonStr};`;
-        
         const blob = new Blob([content], { type: 'application/javascript;charset=utf-8;' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
@@ -560,6 +1328,13 @@
         URL.revokeObjectURL(url);
     }
 
+    function escapeAttr(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/"/g, '&quot;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
 </script>
 </body>
 </html>
