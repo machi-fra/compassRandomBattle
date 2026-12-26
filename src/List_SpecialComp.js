@@ -6,7 +6,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_008",
             "TANK_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_002",
@@ -15,7 +15,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_006",
             "GUNNER_008"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_003",
@@ -24,7 +24,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_006",
             "TANK_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_004",
@@ -33,7 +33,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_008",
             "SPRINTER_016"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_005",
@@ -42,7 +42,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_006",
             "ATTACKER_008"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_006",
@@ -51,7 +51,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_006",
             "SPRINTER_016"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_007",
@@ -60,7 +60,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_010",
             "TANK_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_008",
@@ -69,7 +69,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_006",
             "GUNNER_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_009",
@@ -78,7 +78,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_009",
             "GUNNER_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_010",
@@ -87,7 +87,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_007",
             "SPRINTER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_011",
@@ -96,7 +96,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_019",
             "SPRINTER_015"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_012",
@@ -105,7 +105,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_019",
             "GUNNER_024"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_013",
@@ -114,7 +114,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_015",
             "GUNNER_024"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_014",
@@ -123,7 +123,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_015",
             "SPRINTER_018"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_015",
@@ -132,7 +132,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_013",
             "GUNNER_015"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_016",
@@ -141,7 +141,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_029",
             "SPRINTER_021"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_017",
@@ -150,7 +150,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_025",
             "SPRINTER_020"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_018",
@@ -159,7 +159,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_025",
             "GUNNER_028"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_019",
@@ -168,7 +168,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_028",
             "SPRINTER_020"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_020",
@@ -177,7 +177,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_029",
             "SPRINTER_027"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_021",
@@ -186,7 +186,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_023",
             "ATTACKER_023"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_022",
@@ -195,7 +195,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_023",
             "GUNNER_020"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_023",
@@ -204,7 +204,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_023",
             "GUNNER_020"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_024",
@@ -213,7 +213,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_031",
             "GUNNER_027"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_025",
@@ -222,7 +222,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_031",
             "SPRINTER_025"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_026",
@@ -231,7 +231,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_027",
             "SPRINTER_025"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_027",
@@ -240,7 +240,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_013",
             "GUNNER_013"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_028",
@@ -249,7 +249,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_005",
             "GUNNER_010"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_029",
@@ -258,7 +258,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_003",
             "GUNNER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_030",
@@ -267,7 +267,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_014",
             "GUNNER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_031",
@@ -276,7 +276,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_002",
             "TANK_003"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_032",
@@ -285,7 +285,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_001",
             "GUNNER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_033",
@@ -294,7 +294,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_002",
             "ATTACKER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_034",
@@ -303,7 +303,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_004",
             "GUNNER_010"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_035",
@@ -312,7 +312,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_011",
             "GUNNER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_036",
@@ -321,7 +321,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_016",
             "SPRINTER_009"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_037",
@@ -330,7 +330,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_010",
             "TANK_004"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_038",
@@ -339,7 +339,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_020",
             "TANK_013"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_039",
@@ -348,7 +348,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_024",
             "GUNNER_019"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_040",
@@ -357,7 +357,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_017",
             "TANK_012"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_041",
@@ -366,7 +366,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_001",
             "TANK_014"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_042",
@@ -375,7 +375,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_012",
             "GUNNER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_043",
@@ -384,7 +384,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_003",
             "GUNNER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_044",
@@ -393,7 +393,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_004",
             "SPRINTER_004"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_045",
@@ -402,7 +402,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_027",
             "GUNNER_026"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_046",
@@ -411,7 +411,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_025",
             "SPRINTER_019"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_047",
@@ -420,7 +420,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_032",
             "TANK_016"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_048",
@@ -429,7 +429,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_033",
             "GUNNER_026"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_049",
@@ -438,7 +438,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_012",
             "GUNNER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_050",
@@ -447,7 +447,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_001",
             "GUNNER_003"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_051",
@@ -456,7 +456,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_002",
             "GUNNER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_052",
@@ -465,7 +465,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_018",
             "GUNNER_014"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_053",
@@ -474,7 +474,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_021",
             "SPRINTER_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_054",
@@ -483,7 +483,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_018",
             "SPRINTER_022"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_055",
@@ -492,7 +492,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_016",
             "SPRINTER_024"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_056",
@@ -501,7 +501,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_002",
             "GUNNER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_057",
@@ -510,7 +510,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_001",
             "GUNNER_013"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_058",
@@ -519,7 +519,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_002",
             "ATTACKER_003"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_059",
@@ -528,7 +528,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_001",
             "SPRINTER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_060",
@@ -537,7 +537,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_002",
             "GUNNER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_061",
@@ -546,7 +546,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_003",
             "GUNNER_010"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_062",
@@ -555,7 +555,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_004",
             "SPRINTER_004"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_063",
@@ -564,7 +564,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_011",
             "GUNNER_006"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_064",
@@ -573,7 +573,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_027",
             "GUNNER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_065",
@@ -582,7 +582,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_025",
             "GUNNER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_066",
@@ -591,7 +591,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_018",
             "ATTACKER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_067",
@@ -601,7 +601,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_008",
             "TANK_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_068",
@@ -611,7 +611,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_006",
             "SPRINTER_016"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_069",
@@ -621,7 +621,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_020",
             "SPRINTER_023"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_070",
@@ -631,7 +631,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_024",
             "SPRINTER_015"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_071",
@@ -641,7 +641,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_028",
             "SPRINTER_020"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_072",
@@ -651,7 +651,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_027",
             "SPRINTER_025"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_073",
@@ -661,7 +661,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_001",
             "SPRINTER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_074",
@@ -671,7 +671,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_001",
             "SPRINTER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_075",
@@ -681,7 +681,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_010",
             "TANK_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_076",
@@ -691,7 +691,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_010",
             "SPRINTER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_077",
@@ -701,7 +701,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_001",
             "TANK_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_078",
@@ -711,7 +711,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_002",
             "SPRINTER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_079",
@@ -721,7 +721,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_002",
             "TANK_004"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_080",
@@ -731,7 +731,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_019",
             "SPRINTER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_081",
@@ -741,7 +741,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_003",
             "TANK_009"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_082",
@@ -751,7 +751,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_009",
             "TANK_014"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_083",
@@ -761,7 +761,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_004",
             "SPRINTER_017"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_084",
@@ -771,7 +771,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_001",
             "TANK_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_085",
@@ -781,7 +781,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_007",
             "ATTACKER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_086",
@@ -791,7 +791,7 @@ const LIST_SPECIAL_COMP = [
             "SPRINTER_005",
             "ATTACKER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_087",
@@ -801,7 +801,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_026",
             "TANK_016"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_088",
@@ -811,7 +811,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_025",
             "SPRINTER_022"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_089",
@@ -821,7 +821,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_016",
             "SPRINTER_024"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_090",
@@ -831,7 +831,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_006",
             "SPRINTER_002"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_091",
@@ -841,7 +841,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_001",
             "SPRINTER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_092",
@@ -851,7 +851,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_003",
             "GUNNER_010"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_093",
@@ -861,7 +861,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_013",
             "SPRINTER_009"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_094",
@@ -871,7 +871,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_002",
             "GUNNER_007"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_095",
@@ -881,7 +881,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_008",
             "GUNNER_012"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_096",
@@ -891,7 +891,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_018",
             "ATTACKER_014"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_097",
@@ -901,7 +901,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_017",
             "GUNNER_011"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_098",
@@ -911,7 +911,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_014",
             "SPRINTER_001"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_099",
@@ -921,7 +921,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_020",
             "SPRINTER_015"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_100",
@@ -931,7 +931,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_029",
             "TANK_006"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_101",
@@ -941,7 +941,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_024",
             "SPRINTER_020"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_102",
@@ -951,7 +951,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_025",
             "GUNNER_028"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_103",
@@ -961,7 +961,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_006",
             "GUNNER_005"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_104",
@@ -971,7 +971,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_022",
             "SPRINTER_013"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_105",
@@ -981,7 +981,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_011",
             "GUNNER_017"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_106",
@@ -991,7 +991,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_015",
             "SPRINTER_018"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_107",
@@ -1001,7 +1001,7 @@ const LIST_SPECIAL_COMP = [
             "GUNNER_029",
             "ATTACKER_029"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_108",
@@ -1011,7 +1011,7 @@ const LIST_SPECIAL_COMP = [
             "ATTACKER_021",
             "SPRINTER_021"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_109",
@@ -1021,7 +1021,7 @@ const LIST_SPECIAL_COMP = [
             "TANK_008",
             "SPRINTER_003"
         ],
-        "enabled": true
+        "enabled": false
     },
     {
         "id": "sc_110",
@@ -1031,6 +1031,6 @@ const LIST_SPECIAL_COMP = [
             "TANK_006",
             "GUNNER_015"
         ],
-        "enabled": true
+        "enabled": false
     }
 ];
