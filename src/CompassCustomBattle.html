@@ -5,80 +5,244 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>カスタムバトル対戦表ジェネレーター</title>
 <style>
-    /* 共通変数・基本設定 */
     :root {
-        --bg-color: #121212;
-        --card-bg: #1e1e1e;
-        --surface-bg: #2a2a2a;
-        --text-color: #e8e8e8;
-        --muted-text: #a0a0a0;
-        --border-color: #363636;
-        --red-team: #e83828;
+        --bg-color: #0f1117;
+        --card-bg: #181b24;
+        --surface-bg: #222633;
+        --surface-hover: #2c3142;
+        --text-color: #eef0f6;
+        --muted-text: #9aa2b5;
+        --border-color: #2f3545;
+        --red-team: #ef4444;
         --blue-team: #3b82f6;
-        --primary: #bb86fc;
-        --primary-hover: #a371f7;
-        --danger: #cf6679;
-        --success: #4caf50;
+        --primary: #a78bfa;
+        --primary-hover: #8b5cf6;
+        --danger: #f87171;
+        --success: #34d399;
+        --warning: #fbbf24;
+        --role-atk: #f43f5e;
+        --role-gun: #f59e0b;
+        --role-spr: #06b6d4;
+        --role-tnk: #10b981;
+        --cat-regular: #34d399;
+        --cat-collab: #f472b6;
     }
     * { box-sizing: border-box; }
     body {
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif;
         background-color: var(--bg-color);
+        background-image: radial-gradient(circle at 20% 0%, rgba(139, 92, 246, 0.08), transparent 45%),
+                          radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.06), transparent 40%);
         color: var(--text-color);
         margin: 0;
-        padding: 12px;
+        padding: 16px 12px 48px;
         line-height: 1.5;
     }
     .container {
-        max-width: 640px;
+        max-width: 720px;
         margin: 0 auto;
-        padding-bottom: 32px;
     }
-    h1, h2, h3, h4 { margin-top: 0; }
-    h2 { font-size: 1.15rem; margin-bottom: 12px; }
-    h4 { font-size: 0.95rem; margin-bottom: 8px; color: #ddd; }
+    .app-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 18px;
+        padding: 4px 2px;
+        flex-wrap: wrap;
+    }
+    .app-title-wrap h1 {
+        font-size: 1.35rem;
+        margin: 0;
+        letter-spacing: 0.01em;
+    }
+    .app-title-wrap p {
+        margin: 2px 0 0;
+        font-size: 0.82rem;
+        color: var(--muted-text);
+    }
+    .header-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.84rem;
+        color: var(--primary);
+        text-decoration: none;
+        padding: 7px 12px;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+        border-radius: 8px;
+        background: rgba(167, 139, 250, 0.08);
+        transition: background-color 0.15s, border-color 0.15s;
+    }
+    .header-link:hover {
+        background: rgba(167, 139, 250, 0.18);
+        border-color: var(--primary);
+    }
 
-    /* セクション共通 */
+    h2 {
+        font-size: 1.05rem;
+        margin: 0 0 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+    }
+    h4 { font-size: 0.92rem; margin: 0 0 8px; color: var(--text-color); }
+
     .section {
         background-color: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 10px;
-        padding: 16px;
+        border-radius: 14px;
+        padding: 18px;
         margin-bottom: 16px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
     }
+
+    /* 折りたたみセクションヘッダ */
+    .collapsible-header {
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--text-color);
+        font-size: 1.05rem;
+        font-weight: 700;
+        text-align: left;
+    }
+    .collapsible-header:hover { background: transparent; color: var(--primary); }
+    .collapsible-header-right {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.8rem;
+        color: var(--muted-text);
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+    .settings-summary {
+        margin-top: 8px;
+        font-size: 0.78rem;
+        color: var(--muted-text);
+        display: none;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .settings-summary.show { display: flex; }
+    .collapsible-body { margin-top: 14px; }
+    .collapsible-body.collapsed { display: none; }
 
     /* フォーム要素 */
     input[type="text"], input[type="search"], select, button {
+        font-family: inherit;
         background-color: var(--surface-bg);
         color: var(--text-color);
         border: 1px solid var(--border-color);
         padding: 9px 12px;
-        border-radius: 6px;
-        font-size: 0.95rem;
+        border-radius: 8px;
+        font-size: 0.92rem;
         max-width: 100%;
     }
     input[type="text"]:focus, input[type="search"]:focus, select:focus {
         outline: 2px solid var(--primary);
         outline-offset: 1px;
+        border-color: var(--primary);
+    }
+    input[type="checkbox"] {
+        accent-color: var(--primary);
+        width: 16px;
+        height: 16px;
+        cursor: pointer;
+        vertical-align: middle;
     }
     button {
         cursor: pointer;
-        transition: background-color 0.15s, border-color 0.15s, opacity 0.15s;
+        font-weight: 600;
+        transition: background-color 0.15s, border-color 0.15s, transform 0.08s, opacity 0.15s;
     }
-    button:hover:not(:disabled) { background-color: #3a3a3a; }
+    button:hover:not(:disabled) { background-color: var(--surface-hover); }
+    button:active:not(:disabled) { transform: scale(0.985); }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-primary {
-        background-color: var(--primary);
-        color: #111;
-        font-weight: bold;
+        background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+        color: #0f1117;
+        font-weight: 700;
         border-color: transparent;
     }
-    .btn-primary:hover:not(:disabled) { background-color: var(--primary-hover); }
+    .btn-primary:hover:not(:disabled) { filter: brightness(1.08); }
     .btn-danger {
         color: var(--danger);
-        border-color: rgba(207, 102, 121, 0.4);
+        border-color: rgba(248, 113, 113, 0.35);
+        background: rgba(248, 113, 113, 0.08);
     }
-    .btn-sm { padding: 5px 10px; font-size: 0.85rem; }
+    .btn-danger:hover:not(:disabled) { background: rgba(248, 113, 113, 0.2); }
+    .btn-sm { padding: 5px 10px; font-size: 0.82rem; font-weight: 600; }
+    .btn-ghost {
+        background: transparent;
+        border-color: var(--border-color);
+        color: var(--muted-text);
+    }
+    .btn-ghost:hover:not(:disabled) { color: var(--text-color); background: var(--surface-bg); }
+
+    /* トースト通知（ダイアログ完全不使用） */
+    .toast-container {
+        position: fixed;
+        top: 16px;
+        right: 16px;
+        z-index: 3000;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: min(390px, calc(100vw - 32px));
+        pointer-events: none;
+    }
+    .toast {
+        pointer-events: auto;
+        background: #1e2230;
+        color: var(--text-color);
+        border: 1px solid var(--border-color);
+        border-left: 4px solid var(--primary);
+        border-radius: 10px;
+        padding: 11px 14px;
+        font-size: 0.85rem;
+        line-height: 1.45;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        animation: toastIn 0.2s ease-out;
+    }
+    .toast.success { border-left-color: var(--success); }
+    .toast.warning { border-left-color: var(--warning); }
+    .toast.error { border-left-color: var(--danger); }
+    .toast.special {
+        border-left-color: #c084fc;
+        background: linear-gradient(135deg, #2b1d42, #1e2230);
+    }
+    .toast-body { flex: 1; overflow-wrap: anywhere; }
+    .toast-title { font-weight: 700; margin-bottom: 2px; }
+    .toast.special .toast-title { color: #d8b4fe; }
+    .toast.warning .toast-title { color: var(--warning); }
+    .toast-list { margin: 4px 0 0; padding-left: 16px; }
+    .toast-list li { margin-bottom: 2px; }
+    .toast-close {
+        background: none;
+        border: none;
+        color: var(--muted-text);
+        padding: 0 2px;
+        font-size: 1rem;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+    .toast-close:hover { color: #fff; background: none; }
+    @keyframes toastIn {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
 
     /* メンバータグ */
     .member-tags {
@@ -88,14 +252,14 @@
         margin-top: 12px;
     }
     .member-tag {
-        background-color: #2f2f2f;
+        background-color: var(--surface-bg);
         border: 1px solid var(--border-color);
-        padding: 5px 10px;
-        border-radius: 18px;
-        display: flex;
+        padding: 5px 11px;
+        border-radius: 20px;
+        display: inline-flex;
         align-items: center;
-        gap: 6px;
-        font-size: 0.9rem;
+        gap: 7px;
+        font-size: 0.88rem;
     }
     .member-tag button {
         background: none;
@@ -106,22 +270,53 @@
         font-size: 1rem;
         line-height: 1;
     }
-    .member-tag button:hover { color: #fff; background: none; }
+    .member-tag button:hover { color: var(--danger); background: none; }
 
     /* 設定エリア */
     .setting-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 10px;
+        margin-bottom: 12px;
         gap: 10px;
         flex-wrap: wrap;
+    }
+    .setting-row label {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+        font-size: 0.92rem;
+    }
+    .setting-hint {
+        font-size: 0.78rem;
+        color: var(--muted-text);
+        margin: -6px 0 12px 24px;
     }
     .role-list {
         display: none;
         flex-wrap: wrap;
-        gap: 10px 16px;
-        margin: 4px 0 12px 20px;
+        gap: 8px;
+        margin: -2px 0 14px 20px;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--surface-bg);
+        border: 1px solid var(--border-color);
+    }
+    .role-list label {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 4px 10px;
+        border-radius: 16px;
+        background: var(--card-bg);
+        border: 1px solid var(--border-color);
+        font-size: 0.85rem;
+    }
+    .divider {
+        height: 1px;
+        background: var(--border-color);
+        margin: 14px 0;
     }
     .nav-btn {
         display: flex;
@@ -129,100 +324,185 @@
         align-items: center;
         width: 100%;
         text-align: left;
+        padding: 12px 14px;
+        border-radius: 10px;
+        background: var(--surface-bg);
+    }
+    .nav-btn-left { display: flex; flex-direction: column; gap: 2px; }
+    .nav-btn-sub { font-size: 0.75rem; color: var(--muted-text); font-weight: normal; }
+
+    .history-reset-box {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: var(--surface-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
         padding: 11px 14px;
     }
+    .history-reset-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        font-size: 0.88rem;
+    }
+    .history-reset-sub {
+        font-size: 0.75rem;
+        color: var(--muted-text);
+    }
+
+    /* バッジ・タグ */
     .badge {
-        background-color: #3a3a3a;
-        color: #ddd;
-        font-size: 0.78rem;
-        padding: 2px 8px;
+        background-color: #2f3545;
+        color: #d6dbe7;
+        font-size: 0.76rem;
+        font-weight: 600;
+        padding: 3px 9px;
         border-radius: 12px;
         white-space: nowrap;
     }
     .badge.active {
-        background-color: rgba(187, 134, 252, 0.2);
+        background-color: rgba(167, 139, 250, 0.2);
         color: var(--primary);
-        border: 1px solid rgba(187, 134, 252, 0.5);
+        border: 1px solid rgba(167, 139, 250, 0.45);
     }
-
-    /* 縦並びスロット（2人・3人切替で横に広がらない） */
-    .stacked-slots {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-bottom: 10px;
-    }
-    .slot-row {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        min-width: 0;
-    }
-    .slot-label {
-        font-size: 0.82rem;
-        color: var(--muted-text);
-        min-width: 36px;
+    .cat-badge {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 1px 6px;
+        border-radius: 6px;
         flex-shrink: 0;
     }
-    .slot-row select,
-    .hero-picker-btn {
-        flex: 1;
-        min-width: 0;
+    .cat-badge.REGULAR { color: var(--cat-regular); background: rgba(52, 211, 153, 0.14); }
+    .cat-badge.COLLAB { color: var(--cat-collab); background: rgba(244, 114, 182, 0.14); }
+    .role-dot {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        flex-shrink: 0;
     }
+    .role-dot.ATTACKER { background: var(--role-atk); }
+    .role-dot.GUNNER { background: var(--role-gun); }
+    .role-dot.SPRINTER { background: var(--role-spr); }
+    .role-dot.TANK { background: var(--role-tnk); }
+
+    /* スロット */
+    .stacked-slots { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px; }
+    .slot-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .slot-label { font-size: 0.82rem; color: var(--muted-text); min-width: 42px; flex-shrink: 0; }
+    .slot-row select, .hero-picker-btn { flex: 1; min-width: 0; }
     .hero-picker-btn {
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 8px;
         text-align: left;
-        background-color: var(--surface-bg);
+        background-color: #151821;
+        font-weight: normal;
     }
-    .hero-picker-btn .picker-text {
-        overflow-wrap: anywhere;
-        line-height: 1.3;
-    }
-    .hero-picker-btn .picker-role {
+    .hero-picker-btn .picker-text { overflow-wrap: anywhere; line-height: 1.3; }
+    .hero-picker-btn .picker-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
         font-size: 0.75rem;
         color: var(--muted-text);
         flex-shrink: 0;
     }
 
-    /* 対戦表結果 */
-    .result-area { display: none; }
-    .team-card {
-        border-radius: 8px;
-        padding: 12px;
+    /* 抽選ボタン */
+    .btn-generate {
+        width: 100%;
+        padding: 15px;
+        font-size: 1.05rem;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.3);
+    }
+
+    /* 対戦表結果（内部の通知バナーはなし） */
+    .result-area { display: none; margin-top: 16px; }
+    .stage-pill {
+        text-align: center;
+        background: var(--surface-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 10px;
+        padding: 9px 14px;
         margin-bottom: 14px;
+        font-weight: 700;
+        color: var(--primary);
+        font-size: 0.96rem;
+    }
+    .team-card {
+        border-radius: 12px;
+        padding: 14px;
+        margin-bottom: 12px;
+        border: 1px solid var(--border-color);
         border-left: 5px solid;
     }
-    .team-red { border-color: var(--red-team); background-color: rgba(232, 56, 40, 0.1); }
-    .team-blue { border-color: var(--blue-team); background-color: rgba(59, 130, 246, 0.12); }
+    .team-red { border-left-color: var(--red-team); background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), rgba(24, 27, 36, 0.95)); }
+    .team-blue { border-left-color: var(--blue-team); background: linear-gradient(90deg, rgba(59, 130, 246, 0.13), rgba(24, 27, 36, 0.95)); }
+    .team-card.special-triggered {
+        box-shadow: 0 0 0 1px rgba(192, 132, 252, 0.6), 0 0 18px rgba(167, 139, 250, 0.18);
+    }
     .team-header {
         display: flex;
         justify-content: space-between;
         align-items: center;
         margin-bottom: 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .team-header-left {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    .special-chip {
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: #f3e8ff;
+        background: rgba(168, 85, 247, 0.45);
+        border: 1px solid rgba(192, 132, 252, 0.7);
+        padding: 2px 8px;
+        border-radius: 12px;
     }
     .player-row {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 82px minmax(0, 1.5fr);
+        grid-template-columns: minmax(0, 1fr) 104px minmax(0, 1.5fr);
         gap: 8px;
-        padding: 8px 0;
-        border-bottom: 1px solid var(--border-color);
+        padding: 9px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
         align-items: center;
     }
     .player-row:last-child { border-bottom: none; }
-    .wrap-text {
-        overflow-wrap: anywhere;
-        line-height: 1.3;
+    .role-cell {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.82rem;
+        color: var(--muted-text);
     }
+    .hero-cell {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        font-weight: 700;
+        overflow-wrap: anywhere;
+    }
+    .wrap-text { overflow-wrap: anywhere; line-height: 1.3; }
 
-    /* モーダル共通 */
+    /* モーダル */
     .modal-overlay {
         display: none;
         position: fixed;
         inset: 0;
-        background: rgba(0, 0, 0, 0.82);
+        background: rgba(6, 8, 13, 0.82);
+        backdrop-filter: blur(3px);
         z-index: 1000;
         justify-content: center;
         align-items: center;
@@ -232,134 +512,114 @@
     .modal-content {
         background: var(--card-bg);
         border: 1px solid var(--border-color);
-        border-radius: 10px;
+        border-radius: 14px;
         width: 100%;
-        max-width: 620px;
-        max-height: 85vh;
+        max-width: 660px;
+        max-height: 86vh;
         overflow-y: auto;
         position: relative;
-        padding: 16px;
+        padding: 18px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
     }
     .modal-header {
         position: sticky;
-        top: -16px;
+        top: -18px;
         background: var(--card-bg);
-        padding: 14px 0 10px;
+        padding: 14px 0 12px;
         border-bottom: 1px solid var(--border-color);
-        margin: -16px 0 14px;
+        margin: -18px 0 14px;
         z-index: 10;
         display: flex;
         justify-content: space-between;
         align-items: center;
         gap: 10px;
     }
-    .modal-header h3 { margin: 0; font-size: 1.05rem; }
+    .modal-header h3 { margin: 0; font-size: 1.02rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .close-btn {
-        background: #333;
-        color: #fff;
+        background: var(--surface-bg);
+        color: var(--text-color);
         padding: 6px 14px;
-        border-radius: 6px;
+        border-radius: 8px;
         border: 1px solid var(--border-color);
         flex-shrink: 0;
     }
 
-    /* フィルタ・検索バー */
-    .filter-bar {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-        margin-bottom: 14px;
-    }
-    .role-tabs {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-    .role-tab {
+    /* フィルタバー */
+    .filter-bar { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .chip-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-tab {
         padding: 5px 11px;
-        font-size: 0.82rem;
+        font-size: 0.8rem;
         border-radius: 16px;
         background: var(--surface-bg);
         border: 1px solid var(--border-color);
         color: var(--muted-text);
+        font-weight: 600;
     }
-    .role-tab.active {
-        background: var(--primary);
-        color: #111;
-        border-color: var(--primary);
-        font-weight: bold;
-    }
+    .chip-tab.active { background: var(--primary); color: #0f1117; border-color: var(--primary); }
+    .chip-tab.cat-regular.active { background: var(--cat-regular); border-color: var(--cat-regular); color: #0b1612; }
+    .chip-tab.cat-collab.active { background: var(--cat-collab); border-color: var(--cat-collab); color: #1f0d16; }
 
-    /* キャラ一覧グリッド（見切れ防止） */
+    /* キャラ一覧グリッド */
     .role-section { margin-bottom: 18px; }
-    .role-header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        margin-bottom: 8px;
-        font-weight: bold;
-        font-size: 0.92rem;
-    }
-    .hero-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
-        gap: 8px;
-    }
+    .role-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; font-weight: 700; font-size: 0.9rem; }
+    .role-header-left { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+    .hero-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
     .hero-label {
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
+        gap: 4px;
         border: 1px solid var(--border-color);
-        border-radius: 6px;
-        padding: 7px 8px;
+        border-radius: 8px;
+        padding: 8px;
         text-align: center;
         cursor: pointer;
-        min-height: 46px;
-        font-size: 0.83rem;
+        min-height: 54px;
+        font-size: 0.82rem;
         line-height: 1.25;
         overflow-wrap: anywhere;
-        word-break: normal;
         user-select: none;
         transition: all 0.15s;
         background-color: var(--surface-bg);
     }
+    .hero-label:hover { border-color: #4b546b; }
     .hero-checkbox { display: none; }
     .hero-checkbox:checked + .hero-label {
-        background-color: #252525;
-        color: #6f6f6f;
-        border-color: #383838;
+        background-color: #161820;
+        color: #6b7280;
+        border-color: #2b303e;
         text-decoration: line-through;
     }
+    .hero-checkbox:checked + .hero-label .cat-badge { opacity: 0.45; }
+
     .hero-pick-item {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        gap: 2px;
-        padding: 8px 10px;
-        min-height: 50px;
+        gap: 4px;
+        padding: 9px 10px;
+        min-height: 56px;
         text-align: left;
-        border-radius: 6px;
-        font-size: 0.86rem;
+        border-radius: 8px;
+        font-size: 0.84rem;
         line-height: 1.25;
         overflow-wrap: anywhere;
         width: 100%;
+        font-weight: 600;
     }
-    .hero-pick-item .sub-role {
-        font-size: 0.72rem;
-        color: var(--muted-text);
-    }
-    .hero-pick-item.selected {
-        border-color: var(--primary);
-        background-color: rgba(187, 134, 252, 0.16);
-    }
+    .hero-pick-item .sub-meta { display: inline-flex; align-items: center; gap: 5px; font-size: 0.72rem; color: var(--muted-text); font-weight: normal; }
+    .hero-pick-item.selected { border-color: var(--primary); background-color: rgba(167, 139, 250, 0.18); }
 
-    /* 設定リスト（特殊編成・固定ルール用） */
+    /* 設定リスト */
     .setting-list { display: flex; flex-direction: column; gap: 8px; margin-top: 14px; }
     .setting-card {
         border: 1px solid var(--border-color);
         background: var(--surface-bg);
-        border-radius: 6px;
+        border-radius: 10px;
         padding: 10px 12px;
         display: flex;
         justify-content: space-between;
@@ -368,129 +628,270 @@
         flex-wrap: wrap;
     }
     .setting-card.disabled { opacity: 0.5; }
-    .setting-card .info {
-        flex: 1;
-        min-width: 180px;
-        overflow-wrap: anywhere;
-        font-size: 0.9rem;
+    .setting-card .info { flex: 1; min-width: 180px; overflow-wrap: anywhere; font-size: 0.88rem; display: flex; flex-direction: column; gap: 3px; }
+    .setting-card .info-title { font-weight: 700; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .setting-card .info-sub { font-size: 0.78rem; color: var(--muted-text); }
+    .setting-card .actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .source-tag { font-size: 0.68rem; padding: 1px 6px; border-radius: 6px; background: rgba(59, 130, 246, 0.16); color: #93c5fd; font-weight: 600; }
+    .source-tag.local { background: rgba(167, 139, 250, 0.16); color: #d8b4fe; }
+    .inline-confirm {
+        display: none;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: rgba(248, 113, 113, 0.1);
+        border: 1px solid rgba(248, 113, 113, 0.4);
+        border-radius: 8px;
+        padding: 9px 12px;
+        margin-top: 10px;
+        font-size: 0.84rem;
     }
-    .setting-card .actions {
+    .inline-confirm.show { display: flex; }
+    .empty-msg { color: var(--muted-text); font-size: 0.86rem; text-align: center; padding: 14px; }
+
+    /* 履歴折りたたみ */
+    .history-toggle {
+        width: 100%;
         display: flex;
-        gap: 6px;
-        flex-shrink: 0;
+        justify-content: space-between;
+        align-items: center;
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--text-color);
+        font-size: 0.95rem;
     }
-    .empty-msg {
-        color: var(--muted-text);
-        font-size: 0.88rem;
-        text-align: center;
-        padding: 12px;
+    .history-toggle:hover { background: transparent; color: var(--primary); }
+    .history-list {
+        display: none;
+        margin-top: 12px;
+        max-height: 240px;
+        overflow-y: auto;
+        border-top: 1px solid var(--border-color);
+        padding-top: 10px;
+        font-size: 0.82rem;
+    }
+    .history-item {
+        padding: 6px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        display: grid;
+        grid-template-columns: 44px 36px minmax(0, 1fr) 86px minmax(0, 1.2fr);
+        gap: 6px;
+        align-items: center;
+    }
+    .history-item:last-child { border-bottom: none; }
+
+    @media (max-width: 520px) {
+        .player-row { grid-template-columns: minmax(0, 1fr) 88px minmax(0, 1.3fr); font-size: 0.88rem; }
+        .history-item { grid-template-columns: 38px 30px minmax(0, 1fr) minmax(0, 1.2fr); }
+        .history-role-col { display: none; }
     }
 </style>
 </head>
 <body>
 
+<div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="false"></div>
+
 <div class="container">
+    <header class="app-header">
+        <div class="app-title-wrap">
+            <h1>カスタムバトル対戦表ジェネレーター</h1>
+            <p>チーム分け・ロール固定・特殊編成・除外管理</p>
+        </div>
+        <a class="header-link" href="CompassCustomBattle_Editor.html">定数エディタを開く</a>
+    </header>
+
     <div class="section">
-        <h2>メンバー管理</h2>
+        <h2>
+            <span>メンバー管理</span>
+            <span id="memberCountBadge" class="badge">0名</span>
+        </h2>
         <div style="display: flex; gap: 8px;">
-            <input type="text" id="newMemberName" placeholder="プレイヤー名を入力" style="flex: 1; min-width: 0;" onkeypress="if(event.key==='Enter') addMember()">
-            <button onclick="addMember()" style="flex-shrink: 0;">追加</button>
+            <input type="text" id="newMemberName" placeholder="プレイヤー名を入力して Enter" style="flex: 1; min-width: 0;" onkeydown="if(event.key==='Enter') addMember()">
+            <button type="button" class="btn-primary" onclick="addMember()" style="flex-shrink: 0;">追加</button>
         </div>
         <div id="memberList" class="member-tags"></div>
+        <div id="memberEmptyHint" class="empty-msg" style="padding: 10px 0 0;">参加者を登録してください（2v2は4名以上、3v3は6名以上）。</div>
     </div>
 
+    <!-- 折りたたみ可能な抽選設定UI -->
     <div class="section">
-        <h2>抽選設定</h2>
-        <div class="setting-row">
-            <label for="matchMode">対戦モード</label>
-            <select id="matchMode" onchange="updateRoleCheckboxes()">
-                <option value="2">2 vs 2 モード</option>
-                <option value="3">3 vs 3 モード</option>
-            </select>
-        </div>
-        <div class="setting-row">
-            <label><input type="checkbox" id="hideHeroName"> カテゴリ（ロール）のみ表示</label>
-        </div>
+        <button type="button" class="collapsible-header" onclick="toggleSettingsPanel()" aria-expanded="true" id="settingsToggleBtn">
+            <span>抽選設定</span>
+            <span class="collapsible-header-right">
+                <span id="settingsArrow">▲ 折りたたむ</span>
+            </span>
+        </button>
+        <div id="settingsSummary" class="settings-summary"></div>
 
-        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 14px 0;">
+        <div id="settingsBody" class="collapsible-body">
+            <div class="setting-row">
+                <label for="matchMode">対戦モード</label>
+                <select id="matchMode" onchange="updateRoleCheckboxes(); updateBadges();">
+                    <option value="2">2 vs 2 モード</option>
+                    <option value="3">3 vs 3 モード</option>
+                </select>
+            </div>
 
-        <div class="setting-row">
-            <label><input type="checkbox" id="roleFixedToggle" onchange="toggleRoleFixed()"> ロール固定機能</label>
-        </div>
-        <div id="roleList" class="role-list">
-            <label><input type="checkbox" class="role-fixed-cb" value="ATTACKER" onchange="checkRoleLimit(this)"> アタッカー</label>
-            <label><input type="checkbox" class="role-fixed-cb" value="GUNNER" onchange="checkRoleLimit(this)"> ガンナー</label>
-            <label><input type="checkbox" class="role-fixed-cb" value="SPRINTER" onchange="checkRoleLimit(this)"> スプリンター</label>
-            <label><input type="checkbox" class="role-fixed-cb" value="TANK" onchange="checkRoleLimit(this)"> タンク</label>
-        </div>
+            <div class="setting-row">
+                <label for="heroCategoryMode">抽選対象区分</label>
+                <select id="heroCategoryMode" onchange="saveCategoryMode()">
+                    <option value="ALL">すべて（常設＋コラボ）</option>
+                    <option value="REGULAR">常設ヒーローのみ</option>
+                    <option value="COLLAB">コラボヒーローのみ</option>
+                </select>
+            </div>
 
-        <div class="setting-row">
-            <label><input type="checkbox" id="sameRoleToggle" onchange="toggleSameRole()"> 同ロール選出機能</label>
-        </div>
+            <div class="setting-row">
+                <label><input type="checkbox" id="hideHeroName"> カテゴリ（ロール）のみ表示</label>
+            </div>
 
-        <hr style="border: none; border-top: 1px solid var(--border-color); margin: 14px 0;">
+            <div class="divider"></div>
 
-        <div style="display: flex; flex-direction: column; gap: 8px;">
-            <button class="nav-btn" onclick="openExclusionModal()">
-                <span>キャラクター選出対象除外設定</span>
-                <span id="badgeExclusion" class="badge">0件除外</span>
-            </button>
-            <button class="nav-btn" onclick="openModal('specialCompModal'); renderSpecialComps();">
-                <span>特殊編成設定</span>
-                <span id="badgeSpecialComp" class="badge">0件有効</span>
-            </button>
-            <button class="nav-btn" onclick="openModal('fixedRuleModal'); renderFixedRules();">
-                <span>個人別・固定ルール設定</span>
-                <span id="badgeFixedRule" class="badge">0件有効</span>
-            </button>
+            <div class="setting-row">
+                <label><input type="checkbox" id="roleFixedToggle" onchange="toggleRoleFixed()"> ロール固定機能（最優先）</label>
+            </div>
+            <div class="setting-hint">オンの場合、ここで選んだロール構成を最優先します。矛盾する選出除外・個別設定は自動的に無視され、トーストで通知されます。</div>
+            <div id="roleList" class="role-list">
+                <label><input type="checkbox" class="role-fixed-cb" value="ATTACKER" onchange="checkRoleLimit()"><span class="role-dot ATTACKER"></span>アタッカー</label>
+                <label><input type="checkbox" class="role-fixed-cb" value="GUNNER" onchange="checkRoleLimit()"><span class="role-dot GUNNER"></span>ガンナー</label>
+                <label><input type="checkbox" class="role-fixed-cb" value="SPRINTER" onchange="checkRoleLimit()"><span class="role-dot SPRINTER"></span>スプリンター</label>
+                <label><input type="checkbox" class="role-fixed-cb" value="TANK" onchange="checkRoleLimit()"><span class="role-dot TANK"></span>タンク</label>
+            </div>
+
+            <div class="setting-row">
+                <label><input type="checkbox" id="sameRoleToggle" onchange="toggleSameRole()"> 同ロール選出機能</label>
+            </div>
+
+            <div class="divider"></div>
+
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+                <button type="button" class="nav-btn" onclick="openExclusionModal()">
+                    <span class="nav-btn-left">
+                        <span>キャラクター選出対象除外設定</span>
+                        <span class="nav-btn-sub">常設/コラボ・ロール・検索で絞り込み可能</span>
+                    </span>
+                    <span id="badgeExclusion" class="badge">0件除外</span>
+                </button>
+                <button type="button" class="nav-btn" onclick="openModal('specialCompModal'); renderSpecialComps();">
+                    <span class="nav-btn-left">
+                        <span>特殊編成設定</span>
+                        <span class="nav-btn-sub">List_SpecialComp.js 連動・発動率設定</span>
+                    </span>
+                    <span id="badgeSpecialComp" class="badge">0件有効</span>
+                </button>
+                <button type="button" class="nav-btn" onclick="openModal('fixedRuleModal'); renderFixedRules();">
+                    <span class="nav-btn-left">
+                        <span>個人別・固定ルール設定</span>
+                        <span class="nav-btn-sub">同一チーム固定・ロール/キャラ固定</span>
+                    </span>
+                    <span id="badgeFixedRule" class="badge">0件有効</span>
+                </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- マッチ履歴初期化ボタン（抽選設定UI内部） -->
+            <div class="history-reset-box">
+                <div class="history-reset-info">
+                    <strong>マッチ履歴の初期化</strong>
+                    <span class="history-reset-sub" id="historyResetStatus">連続回避用の履歴をリセットします（メンバーや各種設定は保持されます）</span>
+                </div>
+                <button type="button" class="btn-danger btn-sm" onclick="toggleResetHistoryConfirm(true)">履歴を初期化</button>
+            </div>
+            <div id="resetHistoryConfirm" class="inline-confirm">
+                <span>保持しているマッチ履歴（待機順・チーム・ロール・キャラ・ステージ履歴）をすべて初期化しますか？</span>
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" class="btn-sm btn-danger" onclick="resetMatchHistory()">初期化する</button>
+                    <button type="button" class="btn-sm btn-ghost" onclick="toggleResetHistoryConfirm(false)">キャンセル</button>
+                </div>
+            </div>
         </div>
     </div>
 
-    <button class="btn-primary" style="width: 100%; padding: 14px; font-size: 1.1rem;" onclick="generateTeams()">チーム設定（抽選実行）</button>
+    <button type="button" class="btn-primary btn-generate" onclick="generateTeams()">チーム設定（抽選実行）</button>
 
-    <div id="resultArea" class="section result-area" style="margin-top: 16px;">
-        <h2 style="text-align: center; margin-bottom: 4px;">対戦結果</h2>
-        <div id="stageResult" style="text-align: center; margin-bottom: 14px; font-weight: bold; color: var(--primary);"></div>
+    <!-- 対戦結果（通知バナーなし・特殊編成チームチップのみ表示） -->
+    <div id="resultArea" class="section result-area">
+        <h2 style="justify-content: center; margin-bottom: 10px;">対戦結果</h2>
+        <div id="stageResult" class="stage-pill"></div>
 
-        <div class="team-card team-red">
+        <div id="teamRedCard" class="team-card team-red">
             <div class="team-header">
-                <h3 style="color: var(--red-team); margin: 0;">紅チーム</h3>
-                <button class="btn-sm" onclick="copyTeam('teamRedArea', this)">リストをコピー</button>
+                <div class="team-header-left">
+                    <h3 style="color: var(--red-team); margin: 0;">紅チーム</h3>
+                    <span id="teamRedSpecialChip" class="special-chip" style="display: none;"></span>
+                </div>
+                <button type="button" class="btn-sm" onclick="copyTeam('teamRedArea', this)">リストをコピー</button>
             </div>
             <div id="teamRedArea"></div>
         </div>
 
-        <div class="team-card team-blue">
+        <div id="teamBlueCard" class="team-card team-blue">
             <div class="team-header">
-                <h3 style="color: var(--blue-team); margin: 0;">蒼チーム</h3>
-                <button class="btn-sm" onclick="copyTeam('teamBlueArea', this)">リストをコピー</button>
+                <div class="team-header-left">
+                    <h3 style="color: var(--blue-team); margin: 0;">蒼チーム</h3>
+                    <span id="teamBlueSpecialChip" class="special-chip" style="display: none;"></span>
+                </div>
+                <button type="button" class="btn-sm" onclick="copyTeam('teamBlueArea', this)">リストをコピー</button>
             </div>
             <div id="teamBlueArea"></div>
         </div>
     </div>
+
+    <div class="section">
+        <button type="button" class="history-toggle" onclick="toggleHistoryPanel()">
+            <span>直近の対戦履歴 <span id="historyCountBadge" class="badge">0件</span></span>
+            <span id="historyArrow" style="font-size: 0.85rem; color: var(--muted-text);">▼ 表示</span>
+        </button>
+        <div id="historyList" class="history-list"></div>
+    </div>
 </div>
 
 <!-- 除外設定モーダル -->
-<div id="exclusionModal" class="modal-overlay">
+<div id="exclusionModal" class="modal-overlay" onclick="if(event.target===this) closeModal('exclusionModal')">
     <div class="modal-content">
         <div class="modal-header">
             <h3>キャラクター選出除外 <span id="exclusionCountText" class="badge">0件</span></h3>
-            <button class="close-btn" onclick="closeModal('exclusionModal')">閉じる</button>
+            <button type="button" class="close-btn" onclick="closeModal('exclusionModal')">閉じる</button>
         </div>
         <div class="filter-bar">
-            <input type="search" id="exclusionSearch" placeholder="キャラ名で検索..." oninput="buildExclusionGrid()">
+            <input type="search" id="exclusionSearch" placeholder="キャラ名・IDで検索..." oninput="buildExclusionGrid()">
+            <div class="filter-row">
+                <div class="chip-tabs" id="exclusionCatTabs">
+                    <button type="button" class="chip-tab active" data-cat="ALL" onclick="setExclusionCategory('ALL')">すべて</button>
+                    <button type="button" class="chip-tab cat-regular" data-cat="REGULAR" onclick="setExclusionCategory('REGULAR')">常設</button>
+                    <button type="button" class="chip-tab cat-collab" data-cat="COLLAB" onclick="setExclusionCategory('COLLAB')">コラボ</button>
+                </div>
+                <div style="display: flex; gap: 6px;">
+                    <button type="button" class="btn-sm btn-ghost" onclick="bulkSetVisibleExclusion(true)">表示中を全除外</button>
+                    <button type="button" class="btn-sm btn-ghost" onclick="bulkSetVisibleExclusion(false)">表示中を全解除</button>
+                </div>
+            </div>
         </div>
         <div id="exclusionGridArea"></div>
     </div>
 </div>
 
 <!-- 特殊編成設定モーダル -->
-<div id="specialCompModal" class="modal-overlay">
+<div id="specialCompModal" class="modal-overlay" onclick="if(event.target===this) closeModal('specialCompModal')">
     <div class="modal-content">
         <div class="modal-header">
-            <h3>特殊編成設定 (10%で発動)</h3>
-            <button class="close-btn" onclick="closeModal('specialCompModal')">閉じる</button>
+            <h3>特殊編成設定 <span id="scSourceBadge" class="badge"></span></h3>
+            <button type="button" class="close-btn" onclick="closeModal('specialCompModal')">閉じる</button>
         </div>
+
+        <div class="setting-row" style="background: var(--surface-bg); padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border-color);">
+            <label for="scRateSelect">発動確率</label>
+            <select id="scRateSelect" onchange="saveScRate()">
+                <option value="0.1">10%（標準）</option>
+                <option value="0.25">25%</option>
+                <option value="0.5">50%</option>
+                <option value="1">100%（テスト用）</option>
+            </select>
+        </div>
+
         <div class="setting-row">
             <input type="text" id="scName" placeholder="組み合わせ名" style="flex: 1; min-width: 160px;">
             <select id="scCount" onchange="updateScHeroSelects()">
@@ -499,33 +900,43 @@
             </select>
         </div>
         <div id="scHeroSelects" class="stacked-slots"></div>
-        <button class="btn-primary" onclick="addSpecialComp()" style="width: 100%;">追加</button>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-primary" onclick="addSpecialComp()" style="flex: 1; min-width: 160px;">追加する</button>
+            <button type="button" class="btn-ghost btn-sm" onclick="toggleResetScConfirm(true)">定数ファイル内容に戻す</button>
+        </div>
+        <div id="scResetConfirm" class="inline-confirm">
+            <span>画面上の変更を破棄し、<code>List_SpecialComp.js</code> の内容に戻しますか？</span>
+            <div style="display: flex; gap: 6px;">
+                <button type="button" class="btn-sm btn-danger" onclick="resetSpecialCompsFromConst()">戻す</button>
+                <button type="button" class="btn-sm btn-ghost" onclick="toggleResetScConfirm(false)">キャンセル</button>
+            </div>
+        </div>
         <div id="specialCompList" class="setting-list"></div>
     </div>
 </div>
 
 <!-- 個人別・固定ルール設定モーダル -->
-<div id="fixedRuleModal" class="modal-overlay">
+<div id="fixedRuleModal" class="modal-overlay" onclick="if(event.target===this) closeModal('fixedRuleModal')">
     <div class="modal-content">
         <div class="modal-header">
             <h3>個人別・固定ルール設定</h3>
-            <button class="close-btn" onclick="closeModal('fixedRuleModal')">閉じる</button>
+            <button type="button" class="close-btn" onclick="closeModal('fixedRuleModal')">閉じる</button>
         </div>
 
         <div style="margin-bottom: 16px; border-bottom: 1px solid var(--border-color); padding-bottom: 16px;">
-            <h4>参加者固定 (同一チーム化)</h4>
+            <h4>参加者固定（同一チーム化）</h4>
             <div class="setting-row">
                 <select id="frMemberCount" onchange="updateFrMemberSelects()">
                     <option value="2">2人</option>
                     <option value="3">3人</option>
                 </select>
-                <button class="btn-primary btn-sm" onclick="addFixedMemberRule()">追加</button>
+                <button type="button" class="btn-primary btn-sm" onclick="addFixedMemberRule()">追加</button>
             </div>
             <div id="frMemberSelects" class="stacked-slots"></div>
         </div>
 
         <div style="margin-bottom: 12px;">
-            <h4>役割固定 (ロールまたはキャラ)</h4>
+            <h4>役割固定（ロールまたはキャラ）</h4>
             <div class="stacked-slots">
                 <div class="slot-row">
                     <span class="slot-label">対象</span>
@@ -543,10 +954,10 @@
                     <select id="frRoleTargetRole"></select>
                     <button type="button" id="frRoleTargetHeroBtn" class="hero-picker-btn" style="display: none;" onclick="openHeroPickerForFr()">
                         <span class="picker-text" id="frHeroBtnText">キャラを選択...</span>
-                        <span class="picker-role" id="frHeroBtnRole"></span>
+                        <span class="picker-meta" id="frHeroBtnMeta"></span>
                     </button>
                 </div>
-                <button class="btn-primary" onclick="addFixedRoleRule()">追加</button>
+                <button type="button" class="btn-primary" onclick="addFixedRoleRule()">追加</button>
             </div>
         </div>
         <div id="fixedRuleList" class="setting-list"></div>
@@ -554,20 +965,25 @@
 </div>
 
 <!-- 共通キャラ選択ピッカーモーダル -->
-<div id="heroPickerModal" class="modal-overlay top-layer">
+<div id="heroPickerModal" class="modal-overlay top-layer" onclick="if(event.target===this) closeModal('heroPickerModal')">
     <div class="modal-content">
         <div class="modal-header">
             <h3>キャラクターを選択</h3>
-            <button class="close-btn" onclick="closeModal('heroPickerModal')">キャンセル</button>
+            <button type="button" class="close-btn" onclick="closeModal('heroPickerModal')">キャンセル</button>
         </div>
         <div class="filter-bar">
-            <input type="search" id="heroPickerSearch" placeholder="キャラ名で検索..." oninput="renderHeroPickerList()">
-            <div class="role-tabs" id="heroPickerRoleTabs">
-                <button type="button" class="role-tab active" data-role="ALL" onclick="setPickerRole('ALL')">すべて</button>
-                <button type="button" class="role-tab" data-role="ATTACKER" onclick="setPickerRole('ATTACKER')">アタッカー</button>
-                <button type="button" class="role-tab" data-role="GUNNER" onclick="setPickerRole('GUNNER')">ガンナー</button>
-                <button type="button" class="role-tab" data-role="SPRINTER" onclick="setPickerRole('SPRINTER')">スプリンター</button>
-                <button type="button" class="role-tab" data-role="TANK" onclick="setPickerRole('TANK')">タンク</button>
+            <input type="search" id="heroPickerSearch" placeholder="キャラ名・IDで検索..." oninput="renderHeroPickerList()">
+            <div class="chip-tabs" id="heroPickerRoleTabs">
+                <button type="button" class="chip-tab active" data-role="ALL" onclick="setPickerRole('ALL')">全ロール</button>
+                <button type="button" class="chip-tab" data-role="ATTACKER" onclick="setPickerRole('ATTACKER')">アタッカー</button>
+                <button type="button" class="chip-tab" data-role="GUNNER" onclick="setPickerRole('GUNNER')">ガンナー</button>
+                <button type="button" class="chip-tab" data-role="SPRINTER" onclick="setPickerRole('SPRINTER')">スプリンター</button>
+                <button type="button" class="chip-tab" data-role="TANK" onclick="setPickerRole('TANK')">タンク</button>
+            </div>
+            <div class="chip-tabs" id="heroPickerCatTabs">
+                <button type="button" class="chip-tab active" data-cat="ALL" onclick="setPickerCategory('ALL')">すべて</button>
+                <button type="button" class="chip-tab cat-regular" data-cat="REGULAR" onclick="setPickerCategory('REGULAR')">常設</button>
+                <button type="button" class="chip-tab cat-collab" data-cat="COLLAB" onclick="setPickerCategory('COLLAB')">コラボ</button>
             </div>
         </div>
         <div id="heroPickerGrid" class="hero-grid"></div>
@@ -577,53 +993,100 @@
 <script src="List_Hero.js" onerror="console.warn('List_Hero.js not found. Using default data.');"></script>
 <script src="List_Stage.js" onerror="console.warn('List_Stage.js not found. Using default data.');"></script>
 <script src="List_NotOwned.js" onerror="console.warn('List_NotOwned.js not found. Using default data.');"></script>
+<script src="List_SpecialComp.js" onerror="console.warn('List_SpecialComp.js not found. Using empty list.');"></script>
 
 <script>
-/**
- * 定数・グローバル変数定義
- */
 const ROLES = ['ATTACKER', 'GUNNER', 'SPRINTER', 'TANK'];
-const ROLE_NAMES = { 'ATTACKER': 'アタッカー', 'GUNNER': 'ガンナー', 'SPRINTER': 'スプリンター', 'TANK': 'タンク' };
+const ROLE_NAMES = { ATTACKER: 'アタッカー', GUNNER: 'ガンナー', SPRINTER: 'スプリンター', TANK: 'タンク' };
+const CATEGORY_NAMES = { REGULAR: '常設', COLLAB: 'コラボ' };
 
 if (typeof LIST_HERO === 'undefined') {
     window.LIST_HERO = [
-        { role: 'ATTACKER', name: 'ATK_01', jp_name: 'アタッカーA' }, { role: 'ATTACKER', name: 'ATK_02', jp_name: 'アタッカーB' },
-        { role: 'GUNNER', name: 'GUN_01', jp_name: 'ガンナーA' }, { role: 'GUNNER', name: 'GUN_02', jp_name: 'ガンナーB' },
-        { role: 'SPRINTER', name: 'SPR_01', jp_name: 'スプリンターA' }, { role: 'SPRINTER', name: 'SPR_02', jp_name: 'スプリンターB' },
-        { role: 'TANK', name: 'TNK_01', jp_name: 'タンクA' }, { role: 'TANK', name: 'TNK_02', jp_name: 'タンクB' }
+        { role: 'ATTACKER', name: 'ATK_01', jp_name: 'アタッカーA', category: 'REGULAR' },
+        { role: 'ATTACKER', name: 'ATK_02', jp_name: 'アタッカーB', category: 'COLLAB' },
+        { role: 'GUNNER', name: 'GUN_01', jp_name: 'ガンナーA', category: 'REGULAR' },
+        { role: 'GUNNER', name: 'GUN_02', jp_name: 'ガンナーB', category: 'COLLAB' },
+        { role: 'SPRINTER', name: 'SPR_01', jp_name: 'スプリンターA', category: 'REGULAR' },
+        { role: 'SPRINTER', name: 'SPR_02', jp_name: 'スプリンターB', category: 'COLLAB' },
+        { role: 'TANK', name: 'TNK_01', jp_name: 'タンクA', category: 'REGULAR' },
+        { role: 'TANK', name: 'TNK_02', jp_name: 'タンクB', category: 'COLLAB' }
     ];
+} else {
+    LIST_HERO.forEach(h => {
+        if (h.category !== 'REGULAR' && h.category !== 'COLLAB') h.category = 'REGULAR';
+    });
 }
 if (typeof LIST_STAGE === 'undefined') {
-    window.LIST_STAGE = [ { mode: 2, name: 'st_2_1', jp_name: '2v2ステージA' }, { mode: 3, name: 'st_3_1', jp_name: '3v3ステージA' } ];
+    window.LIST_STAGE = [
+        { mode: 2, name: 'st_2_1', jp_name: '2v2ステージA' },
+        { mode: 3, name: 'st_3_1', jp_name: '3v3ステージA' }
+    ];
 }
 if (typeof LIST_NOT_OWNED === 'undefined') {
     window.LIST_NOT_OWNED = [];
+}
+const HAS_SPECIAL_COMP_FILE = typeof LIST_SPECIAL_COMP !== 'undefined' && Array.isArray(LIST_SPECIAL_COMP);
+if (!HAS_SPECIAL_COMP_FILE) {
+    window.LIST_SPECIAL_COMP = [];
+}
+
+function normalizeSpecialComp(sc, source = 'const') {
+    return {
+        id: sc.id ?? `sc_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name: sc.name || '',
+        heroes: Array.isArray(sc.heroes) ? [...sc.heroes] : [],
+        enabled: sc.enabled !== false,
+        source: sc.source || source
+    };
+}
+
+function loadInitialSpecialComps() {
+    const savedRaw = localStorage.getItem('compass_special_comps_v3');
+    if (savedRaw) {
+        try {
+            const parsed = JSON.parse(savedRaw);
+            if (Array.isArray(parsed)) return parsed.map(sc => normalizeSpecialComp(sc, sc.source || 'local'));
+        } catch (e) {}
+    }
+    if (LIST_SPECIAL_COMP.length > 0) {
+        return LIST_SPECIAL_COMP.map(sc => normalizeSpecialComp(sc, 'const'));
+    }
+    return [];
 }
 
 // 永続化データ
 let members = JSON.parse(localStorage.getItem('compass_members')) || [];
 let excludedHeroes = JSON.parse(localStorage.getItem('compass_excluded_heroes')) || [];
-let specialComps = JSON.parse(localStorage.getItem('compass_special_comps')) || [];
+let specialComps = loadInitialSpecialComps();
 let fixedRules = JSON.parse(localStorage.getItem('compass_fixed_rules')) || [];
+let heroCategoryMode = localStorage.getItem('compass_hero_category_mode') || 'ALL';
+let specialCompRate = parseFloat(localStorage.getItem('compass_special_comp_rate') || '0.1');
+if (isNaN(specialCompRate) || specialCompRate <= 0 || specialCompRate > 1) specialCompRate = 0.1;
+let settingsCollapsed = localStorage.getItem('compass_settings_collapsed') === 'true';
 
-// 履歴データ
+// 体験ベース重複回避用の履歴データ
 let waitScores = JSON.parse(localStorage.getItem('compass_history_waiting')) || {};
 let teamHistory = JSON.parse(localStorage.getItem('compass_history_teammates')) || [];
 let roleHistory = JSON.parse(localStorage.getItem('compass_history_roles')) || {};
 let heroHistory = JSON.parse(localStorage.getItem('compass_history_heroes')) || {};
+let stageHistory = JSON.parse(localStorage.getItem('compass_history_stages')) || [];
+let matchHeroesHistory = JSON.parse(localStorage.getItem('compass_history_match_heroes')) || []; // 直近マッチの敵味方全員の使用ヒーロー
 let matchHistoryAll = JSON.parse(localStorage.getItem('compass_history_all')) || [];
 
-// ピッカー用一時ステート
+// 一時ステート
 let scSelectedHeroes = [];
 let frSelectedHero = '';
+let exclusionCatFilter = 'ALL';
 let pickerRoleFilter = 'ALL';
+let pickerCatFilter = 'ALL';
 let pickerCurrentValue = '';
 let pickerCallback = null;
+let historyExpanded = false;
 
-/**
- * 初期化処理
- */
 window.onload = () => {
+    document.getElementById('heroCategoryMode').value = heroCategoryMode;
+    document.getElementById('scRateSelect').value = String(specialCompRate);
+    applySettingsCollapsedUI();
     renderMembers();
     buildExclusionGrid();
     updateFrMemberSelects();
@@ -632,22 +1095,126 @@ window.onload = () => {
     updateFrRoleTarget();
     updateScHeroSelects();
     updateBadges();
+    renderHistoryPreview();
 };
+
+function showToast(message, type = 'info', duration = 4200, options = {}) {
+    const container = document.getElementById('toastContainer');
+    const toast = document.createElement('div');
+    toast.className = `toast ${type}`;
+
+    const body = document.createElement('div');
+    body.className = 'toast-body';
+
+    if (options.title) {
+        const title = document.createElement('div');
+        title.className = 'toast-title';
+        title.textContent = options.title;
+        body.appendChild(title);
+    }
+
+    if (Array.isArray(options.items) && options.items.length > 0) {
+        const ul = document.createElement('ul');
+        ul.className = 'toast-list';
+        options.items.forEach(item => {
+            const li = document.createElement('li');
+            li.textContent = item;
+            ul.appendChild(li);
+        });
+        body.appendChild(ul);
+    } else {
+        const text = document.createElement('div');
+        text.textContent = message;
+        body.appendChild(text);
+    }
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'toast-close';
+    btn.textContent = '×';
+    btn.setAttribute('aria-label', '通知を閉じる');
+    btn.onclick = () => toast.remove();
+
+    toast.append(body, btn);
+    container.appendChild(toast);
+
+    if (duration > 0) {
+        setTimeout(() => { if (toast.parentNode) toast.remove(); }, duration);
+    }
+}
 
 function saveData() {
     localStorage.setItem('compass_members', JSON.stringify(members));
     localStorage.setItem('compass_excluded_heroes', JSON.stringify(excludedHeroes));
-    localStorage.setItem('compass_special_comps', JSON.stringify(specialComps));
+    localStorage.setItem('compass_special_comps_v3', JSON.stringify(specialComps));
     localStorage.setItem('compass_fixed_rules', JSON.stringify(fixedRules));
     localStorage.setItem('compass_history_waiting', JSON.stringify(waitScores));
     localStorage.setItem('compass_history_teammates', JSON.stringify(teamHistory));
     localStorage.setItem('compass_history_roles', JSON.stringify(roleHistory));
     localStorage.setItem('compass_history_heroes', JSON.stringify(heroHistory));
+    localStorage.setItem('compass_history_stages', JSON.stringify(stageHistory));
+    localStorage.setItem('compass_history_match_heroes', JSON.stringify(matchHeroesHistory));
     localStorage.setItem('compass_history_all', JSON.stringify(matchHistoryAll));
     updateBadges();
 }
 
+function saveCategoryMode() {
+    heroCategoryMode = document.getElementById('heroCategoryMode').value;
+    localStorage.setItem('compass_hero_category_mode', heroCategoryMode);
+    updateBadges();
+    showToast(`抽選対象区分を「${heroCategoryMode === 'ALL' ? 'すべて' : CATEGORY_NAMES[heroCategoryMode] + 'のみ'}」に変更しました。`, 'info', 2400);
+}
+
+function saveScRate() {
+    specialCompRate = parseFloat(document.getElementById('scRateSelect').value);
+    localStorage.setItem('compass_special_comp_rate', String(specialCompRate));
+    showToast(`特殊編成の発動率を ${Math.round(specialCompRate * 100)}% に変更しました。`, 'info', 2400);
+}
+
+/* 抽選設定UIの折りたたみ */
+function toggleSettingsPanel() {
+    settingsCollapsed = !settingsCollapsed;
+    localStorage.setItem('compass_settings_collapsed', String(settingsCollapsed));
+    applySettingsCollapsedUI();
+}
+
+function applySettingsCollapsedUI() {
+    const body = document.getElementById('settingsBody');
+    const arrow = document.getElementById('settingsArrow');
+    const summary = document.getElementById('settingsSummary');
+    const btn = document.getElementById('settingsToggleBtn');
+    body.classList.toggle('collapsed', settingsCollapsed);
+    summary.classList.toggle('show', settingsCollapsed);
+    arrow.textContent = settingsCollapsed ? '▼ 展開する' : '▲ 折りたたむ';
+    btn.setAttribute('aria-expanded', String(!settingsCollapsed));
+}
+
+/* マッチ履歴初期化（インライン確認） */
+function toggleResetHistoryConfirm(show) {
+    document.getElementById('resetHistoryConfirm').classList.toggle('show', show);
+}
+
+function resetMatchHistory() {
+    waitScores = {};
+    members.forEach(m => { waitScores[m] = 0; });
+    teamHistory = [];
+    roleHistory = {};
+    heroHistory = {};
+    stageHistory = [];
+    matchHeroesHistory = [];
+    matchHistoryAll = [];
+    saveData();
+    toggleResetHistoryConfirm(false);
+    renderHistoryPreview();
+    showToast('マッチ履歴を初期化しました。', 'success', 2800);
+}
+
 function updateBadges() {
+    const mBadge = document.getElementById('memberCountBadge');
+    mBadge.textContent = `${members.length}名`;
+    mBadge.className = `badge ${members.length > 0 ? 'active' : ''}`;
+    document.getElementById('memberEmptyHint').style.display = members.length === 0 ? 'block' : 'none';
+
     const exBadge = document.getElementById('badgeExclusion');
     const exCount = excludedHeroes.length;
     exBadge.textContent = `${exCount}件除外`;
@@ -660,31 +1227,64 @@ function updateBadges() {
     scBadge.textContent = `${scCount}件有効`;
     scBadge.className = `badge ${scCount > 0 ? 'active' : ''}`;
 
+    const scSourceBadge = document.getElementById('scSourceBadge');
+    if (scSourceBadge) {
+        scSourceBadge.textContent = HAS_SPECIAL_COMP_FILE ? `定数読込済 (${LIST_SPECIAL_COMP.length}件)` : '定数ファイル未読込';
+        scSourceBadge.className = `badge ${HAS_SPECIAL_COMP_FILE ? 'active' : ''}`;
+    }
+
     const frBadge = document.getElementById('badgeFixedRule');
     const frCount = fixedRules.filter(r => r.enabled).length;
     frBadge.textContent = `${frCount}件有効`;
     frBadge.className = `badge ${frCount > 0 ? 'active' : ''}`;
+
+    const matchCount = matchHistoryAll.length > 0 ? Math.max(...matchHistoryAll.map(h => h.no || 0)) : 0;
+    document.getElementById('historyCountBadge').textContent = `${matchCount}戦 (${matchHistoryAll.length}行)`;
+    const resetStatus = document.getElementById('historyResetStatus');
+    if (resetStatus) {
+        resetStatus.textContent = `現在 ${matchCount}戦 分の履歴を保持中（メンバー・各種設定は保持されます）`;
+    }
+
+    // 折りたたみ時のコンパクト概要
+    const mode = document.getElementById('matchMode')?.value || '2';
+    const catLabel = heroCategoryMode === 'ALL' ? '全区分' : `${CATEGORY_NAMES[heroCategoryMode]}のみ`;
+    const isRoleFixed = document.getElementById('roleFixedToggle')?.checked;
+    const isSameRole = document.getElementById('sameRoleToggle')?.checked;
+    const summaryEl = document.getElementById('settingsSummary');
+    if (summaryEl) {
+        const pills = [
+            `${mode}v${mode}`,
+            catLabel,
+            `除外 ${exCount}`,
+            `特殊編成 ${scCount}`,
+            `個別固定 ${frCount}`
+        ];
+        if (isRoleFixed) pills.push('ロール固定ON');
+        if (isSameRole) pills.push('同ロールON');
+        summaryEl.innerHTML = pills.map(p => `<span class="badge">${p}</span>`).join('');
+    }
 }
 
-function getHeroByName(name) {
-    return LIST_HERO.find(h => h.name === name);
-}
+function getHeroByName(name) { return LIST_HERO.find(h => h.name === name); }
+function getCategoryLabel(cat) { return cat === 'COLLAB' ? 'コラボ' : '常設'; }
+function matchesCategoryMode(hero, mode) { return mode === 'ALL' || (hero.category || 'REGULAR') === mode; }
 
 /**
- * UI制御：メンバー管理
+ * メンバー管理
  */
 function addMember() {
     const input = document.getElementById('newMemberName');
     const name = input.value.trim();
-    if (name && !members.includes(name)) {
-        members.push(name);
-        if (!(name in waitScores)) waitScores[name] = 0;
-        input.value = '';
-        saveData();
-        renderMembers();
-        updateFrMemberSelects();
-        updateFrRolePlayerOptions();
-    }
+    if (!name) { showToast('プレイヤー名を入力してください。', 'warning'); return; }
+    if (members.includes(name)) { showToast(`「${name}」はすでに登録されています。`, 'warning'); return; }
+    members.push(name);
+    if (!(name in waitScores)) waitScores[name] = 0;
+    input.value = '';
+    saveData();
+    renderMembers();
+    updateFrMemberSelects();
+    updateFrRolePlayerOptions();
+    showToast(`「${name}」を追加しました。`, 'success', 2200);
 }
 
 function removeMember(name) {
@@ -705,28 +1305,27 @@ function renderMembers() {
         const span = document.createElement('span');
         span.textContent = name;
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.textContent = '×';
+        btn.setAttribute('aria-label', `${name}を削除`);
         btn.onclick = () => removeMember(name);
-        div.appendChild(span);
-        div.appendChild(btn);
+        div.append(span, btn);
         container.appendChild(div);
     });
+    updateBadges();
 }
 
 /**
- * UI制御：抽選設定オプション
+ * 抽選設定オプション
  */
 function toggleRoleFixed() {
     const isChecked = document.getElementById('roleFixedToggle').checked;
     const sameRoleToggle = document.getElementById('sameRoleToggle');
     document.getElementById('roleList').style.display = isChecked ? 'flex' : 'none';
-    if (isChecked) {
-        sameRoleToggle.checked = false;
-        sameRoleToggle.disabled = true;
-    } else {
-        sameRoleToggle.disabled = false;
-    }
+    if (isChecked) { sameRoleToggle.checked = false; sameRoleToggle.disabled = true; }
+    else { sameRoleToggle.disabled = false; }
     updateRoleCheckboxes();
+    updateBadges();
 }
 
 function toggleSameRole() {
@@ -739,6 +1338,7 @@ function toggleSameRole() {
     } else {
         roleFixedToggle.disabled = false;
     }
+    updateBadges();
 }
 
 function updateRoleCheckboxes() {
@@ -746,14 +1346,10 @@ function updateRoleCheckboxes() {
     const cbs = document.querySelectorAll('.role-fixed-cb');
     let checkedCount = 0;
     cbs.forEach(cb => { if (cb.checked) checkedCount++; });
-    cbs.forEach(cb => {
-        cb.disabled = !cb.checked && checkedCount >= mode;
-    });
+    cbs.forEach(cb => { cb.disabled = !cb.checked && checkedCount >= mode; });
 }
 
-function checkRoleLimit() {
-    updateRoleCheckboxes();
-}
+function checkRoleLimit() { updateRoleCheckboxes(); updateBadges(); }
 
 /**
  * モーダル制御
@@ -763,6 +1359,8 @@ function closeModal(id) { document.getElementById(id).style.display = 'none'; }
 
 function openExclusionModal() {
     document.getElementById('exclusionSearch').value = '';
+    exclusionCatFilter = 'ALL';
+    updateExclusionCatTabs();
     buildExclusionGrid();
     openModal('exclusionModal');
 }
@@ -774,56 +1372,49 @@ function openHeroPicker(currentHeroName, onSelect) {
     pickerCurrentValue = currentHeroName || '';
     pickerCallback = onSelect;
     pickerRoleFilter = 'ALL';
+    pickerCatFilter = 'ALL';
     document.getElementById('heroPickerSearch').value = '';
     updatePickerRoleTabs();
+    updatePickerCatTabs();
     renderHeroPickerList();
     openModal('heroPickerModal');
-    setTimeout(() => document.getElementById('heroPickerSearch').focus(), 50);
+    setTimeout(() => document.getElementById('heroPickerSearch').focus(), 40);
 }
-
-function setPickerRole(role) {
-    pickerRoleFilter = role;
-    updatePickerRoleTabs();
-    renderHeroPickerList();
-}
-
+function setPickerRole(role) { pickerRoleFilter = role; updatePickerRoleTabs(); renderHeroPickerList(); }
+function setPickerCategory(cat) { pickerCatFilter = cat; updatePickerCatTabs(); renderHeroPickerList(); }
 function updatePickerRoleTabs() {
-    document.querySelectorAll('#heroPickerRoleTabs .role-tab').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.role === pickerRoleFilter);
-    });
+    document.querySelectorAll('#heroPickerRoleTabs .chip-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.role === pickerRoleFilter));
+}
+function updatePickerCatTabs() {
+    document.querySelectorAll('#heroPickerCatTabs .chip-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.cat === pickerCatFilter));
 }
 
 function renderHeroPickerList() {
     const keyword = document.getElementById('heroPickerSearch').value.trim().toLowerCase();
     const grid = document.getElementById('heroPickerGrid');
     grid.innerHTML = '';
-
     const filtered = LIST_HERO.filter(h => {
         const matchRole = pickerRoleFilter === 'ALL' || h.role === pickerRoleFilter;
+        const matchCat = pickerCatFilter === 'ALL' || (h.category || 'REGULAR') === pickerCatFilter;
         const matchKey = !keyword || h.jp_name.toLowerCase().includes(keyword) || h.name.toLowerCase().includes(keyword);
-        return matchRole && matchKey;
+        return matchRole && matchCat && matchKey;
     });
-
     if (filtered.length === 0) {
         grid.innerHTML = '<div class="empty-msg" style="grid-column: 1 / -1;">該当するキャラクターが見つかりません</div>';
         return;
     }
-
     filtered.forEach(h => {
+        const cat = h.category || 'REGULAR';
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `hero-pick-item ${h.name === pickerCurrentValue ? 'selected' : ''}`;
         const nameSpan = document.createElement('span');
         nameSpan.textContent = h.jp_name;
-        const roleSpan = document.createElement('span');
-        roleSpan.className = 'sub-role';
-        roleSpan.textContent = ROLE_NAMES[h.role];
-        btn.appendChild(nameSpan);
-        btn.appendChild(roleSpan);
-        btn.onclick = () => {
-            if (pickerCallback) pickerCallback(h);
-            closeModal('heroPickerModal');
-        };
+        const meta = document.createElement('span');
+        meta.className = 'sub-meta';
+        meta.innerHTML = `<span class="role-dot ${h.role}"></span><span>${ROLE_NAMES[h.role]}</span><span class="cat-badge ${cat}">${getCategoryLabel(cat)}</span>`;
+        btn.append(nameSpan, meta);
+        btn.onclick = () => { if (pickerCallback) pickerCallback(h); closeModal('heroPickerModal'); };
         grid.appendChild(btn);
     });
 }
@@ -831,38 +1422,50 @@ function renderHeroPickerList() {
 /**
  * キャラ除外設定
  */
+function setExclusionCategory(cat) { exclusionCatFilter = cat; updateExclusionCatTabs(); buildExclusionGrid(); }
+function updateExclusionCatTabs() {
+    document.querySelectorAll('#exclusionCatTabs .chip-tab').forEach(btn => btn.classList.toggle('active', btn.dataset.cat === exclusionCatFilter));
+}
+function getFilteredExclusionHeroes(role = null) {
+    const keyword = (document.getElementById('exclusionSearch')?.value || '').trim().toLowerCase();
+    return LIST_HERO.filter(h => {
+        const matchRole = !role || h.role === role;
+        const matchCat = exclusionCatFilter === 'ALL' || (h.category || 'REGULAR') === exclusionCatFilter;
+        const matchKey = !keyword || h.jp_name.toLowerCase().includes(keyword) || h.name.toLowerCase().includes(keyword);
+        return matchRole && matchCat && matchKey;
+    });
+}
 function buildExclusionGrid() {
     const container = document.getElementById('exclusionGridArea');
-    const keyword = (document.getElementById('exclusionSearch')?.value || '').trim().toLowerCase();
     container.innerHTML = '';
-
     let totalShown = 0;
     ROLES.forEach(role => {
-        const heroes = LIST_HERO.filter(h =>
-            h.role === role &&
-            (!keyword || h.jp_name.toLowerCase().includes(keyword) || h.name.toLowerCase().includes(keyword))
-        );
+        const heroes = getFilteredExclusionHeroes(role);
         if (heroes.length === 0) return;
         totalShown += heroes.length;
 
         const section = document.createElement('div');
         section.className = 'role-section';
-
         const header = document.createElement('div');
         header.className = 'role-header';
+        const headerLeft = document.createElement('label');
+        headerLeft.className = 'role-header-left';
         const checkAll = document.createElement('input');
         checkAll.type = 'checkbox';
         checkAll.checked = heroes.every(h => excludedHeroes.includes(h.name));
-        checkAll.onchange = (e) => toggleRoleExclusion(role, e.target.checked, keyword);
+        checkAll.onchange = (e) => toggleRoleExclusion(role, e.target.checked);
+        const dot = document.createElement('span');
+        dot.className = `role-dot ${role}`;
         const title = document.createElement('span');
         title.textContent = `${ROLE_NAMES[role]} (${heroes.length}体・一括切替)`;
-        header.appendChild(checkAll);
-        header.appendChild(title);
+        headerLeft.append(checkAll, dot, title);
+        header.appendChild(headerLeft);
         section.appendChild(header);
 
         const grid = document.createElement('div');
         grid.className = 'hero-grid';
         heroes.forEach(h => {
+            const cat = h.category || 'REGULAR';
             const wrapper = document.createElement('div');
             const cb = document.createElement('input');
             cb.type = 'checkbox';
@@ -870,47 +1473,34 @@ function buildExclusionGrid() {
             cb.className = 'hero-checkbox';
             cb.value = h.name;
             cb.checked = excludedHeroes.includes(h.name);
-            cb.onchange = (e) => updateExclusion(h.name, e.target.checked);
-
+            cb.onchange = (e) => { updateExclusion(h.name, e.target.checked); buildExclusionGrid(); };
             const label = document.createElement('label');
             label.htmlFor = cb.id;
             label.className = 'hero-label';
-            label.textContent = h.jp_name;
-
-            wrapper.appendChild(cb);
-            wrapper.appendChild(label);
+            label.innerHTML = `<span>${h.jp_name}</span><span class="cat-badge ${cat}">${getCategoryLabel(cat)}</span>`;
+            wrapper.append(cb, label);
             grid.appendChild(wrapper);
         });
         section.appendChild(grid);
         container.appendChild(section);
     });
-
-    if (totalShown === 0) {
-        container.innerHTML = '<div class="empty-msg">該当するキャラクターが見つかりません</div>';
-    }
+    if (totalShown === 0) container.innerHTML = '<div class="empty-msg">該当するキャラクターが見つかりません</div>';
 }
-
 function updateExclusion(heroName, isExcluded) {
-    if (isExcluded) {
-        if (!excludedHeroes.includes(heroName)) excludedHeroes.push(heroName);
-    } else {
-        excludedHeroes = excludedHeroes.filter(h => h !== heroName);
-    }
+    if (isExcluded) { if (!excludedHeroes.includes(heroName)) excludedHeroes.push(heroName); }
+    else { excludedHeroes = excludedHeroes.filter(h => h !== heroName); }
     saveData();
 }
-
-function toggleRoleExclusion(role, isExcluded, keyword = '') {
-    const heroes = LIST_HERO.filter(h =>
-        h.role === role &&
-        (!keyword || h.jp_name.toLowerCase().includes(keyword) || h.name.toLowerCase().includes(keyword))
-    );
-    heroes.forEach(h => {
-        const cb = document.getElementById(`ex_${h.name}`);
-        if (cb) {
-            cb.checked = isExcluded;
-            updateExclusion(h.name, isExcluded);
-        }
-    });
+function toggleRoleExclusion(role, isExcluded) {
+    getFilteredExclusionHeroes(role).forEach(h => updateExclusion(h.name, isExcluded));
+    buildExclusionGrid();
+}
+function bulkSetVisibleExclusion(isExcluded) {
+    const visible = getFilteredExclusionHeroes(null);
+    if (visible.length === 0) return;
+    visible.forEach(h => updateExclusion(h.name, isExcluded));
+    buildExclusionGrid();
+    showToast(`表示中の ${visible.length}体 を一括で${isExcluded ? '除外' : '解除'}しました。`, 'info', 2600);
 }
 
 /**
@@ -918,61 +1508,56 @@ function toggleRoleExclusion(role, isExcluded, keyword = '') {
  */
 function updateScHeroSelects() {
     const count = parseInt(document.getElementById('scCount').value, 10);
-    while (scSelectedHeroes.length < count) {
-        scSelectedHeroes.push(LIST_HERO[0]?.name || '');
-    }
+    while (scSelectedHeroes.length < count) scSelectedHeroes.push(LIST_HERO[0]?.name || '');
     scSelectedHeroes = scSelectedHeroes.slice(0, count);
-
     const container = document.getElementById('scHeroSelects');
     container.innerHTML = '';
     for (let i = 0; i < count; i++) {
         const row = document.createElement('div');
         row.className = 'slot-row';
-
         const label = document.createElement('span');
         label.className = 'slot-label';
         label.textContent = `${i + 1}体目`;
-
         const hero = getHeroByName(scSelectedHeroes[i]);
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'hero-picker-btn';
-        btn.innerHTML = '';
-
         const textSpan = document.createElement('span');
         textSpan.className = 'picker-text';
         textSpan.textContent = hero ? hero.jp_name : 'キャラを選択...';
-
-        const roleSpan = document.createElement('span');
-        roleSpan.className = 'picker-role';
-        roleSpan.textContent = hero ? ROLE_NAMES[hero.role] : '';
-
-        btn.appendChild(textSpan);
-        btn.appendChild(roleSpan);
-        btn.onclick = () => {
-            openHeroPicker(scSelectedHeroes[i], (selected) => {
-                scSelectedHeroes[i] = selected.name;
-                updateScHeroSelects();
-            });
-        };
-
-        row.appendChild(label);
-        row.appendChild(btn);
+        const metaSpan = document.createElement('span');
+        metaSpan.className = 'picker-meta';
+        if (hero) {
+            const cat = hero.category || 'REGULAR';
+            metaSpan.innerHTML = `<span class="role-dot ${hero.role}"></span>${ROLE_NAMES[hero.role]} <span class="cat-badge ${cat}">${getCategoryLabel(cat)}</span>`;
+        }
+        btn.append(textSpan, metaSpan);
+        btn.onclick = () => openHeroPicker(scSelectedHeroes[i], (selected) => { scSelectedHeroes[i] = selected.name; updateScHeroSelects(); });
+        row.append(label, btn);
         container.appendChild(row);
     }
 }
-
 function addSpecialComp() {
     const nameInput = document.getElementById('scName').value.trim();
-    if (!nameInput) return alert('組み合わせ名を入力してください');
-    if (scSelectedHeroes.some(h => !h)) return alert('キャラクターを選択してください');
-
-    specialComps.push({ id: Date.now(), name: nameInput, heroes: [...scSelectedHeroes], enabled: true });
+    if (!nameInput) { showToast('組み合わせ名を入力してください。', 'warning'); return; }
+    if (scSelectedHeroes.some(h => !h)) { showToast('キャラクターをすべて選択してください。', 'warning'); return; }
+    if (new Set(scSelectedHeroes).size !== scSelectedHeroes.length) { showToast('同じキャラクターが重複しています。', 'warning'); return; }
+    const roles = scSelectedHeroes.map(hn => getHeroByName(hn)?.role);
+    if (new Set(roles).size !== roles.length) { showToast('特殊編成内ではロールが被らないようにしてください。', 'warning'); return; }
+    specialComps.push({ id: `sc_local_${Date.now()}`, name: nameInput, heroes: [...scSelectedHeroes], enabled: true, source: 'local' });
     saveData();
     document.getElementById('scName').value = '';
     renderSpecialComps();
+    showToast(`特殊編成「${nameInput}」を追加しました。`, 'success', 2600);
 }
-
+function toggleResetScConfirm(show) { document.getElementById('scResetConfirm').classList.toggle('show', show); }
+function resetSpecialCompsFromConst() {
+    specialComps = LIST_SPECIAL_COMP.map(sc => normalizeSpecialComp(sc, 'const'));
+    saveData();
+    toggleResetScConfirm(false);
+    renderSpecialComps();
+    showToast(`List_SpecialComp.js の内容（${specialComps.length}件）に戻しました。`, 'info', 2800);
+}
 function renderSpecialComps() {
     const container = document.getElementById('specialCompList');
     container.innerHTML = '';
@@ -983,27 +1568,29 @@ function renderSpecialComps() {
     specialComps.forEach(sc => {
         const div = document.createElement('div');
         div.className = `setting-card ${sc.enabled ? '' : 'disabled'}`;
-
         const info = document.createElement('div');
         info.className = 'info';
-        const hNames = sc.heroes.map(hn => getHeroByName(hn)?.jp_name || hn).join(' + ');
-        info.textContent = `${sc.name} [${hNames}]`;
-
+        const title = document.createElement('div');
+        title.className = 'info-title';
+        title.innerHTML = `<span>${sc.name}</span><span class="badge">${sc.heroes.length}v${sc.heroes.length}</span><span class="source-tag ${sc.source === 'local' ? 'local' : ''}">${sc.source === 'local' ? '画面追加' : '定数ファイル'}</span>`;
+        const sub = document.createElement('div');
+        sub.className = 'info-sub';
+        sub.textContent = sc.heroes.map(hn => getHeroByName(hn)?.jp_name || hn).join(' ＋ ');
+        info.append(title, sub);
         const controls = document.createElement('div');
         controls.className = 'actions';
         const toggleBtn = document.createElement('button');
+        toggleBtn.type = 'button';
         toggleBtn.className = 'btn-sm';
         toggleBtn.textContent = sc.enabled ? '無効化' : '有効化';
         toggleBtn.onclick = () => { sc.enabled = !sc.enabled; saveData(); renderSpecialComps(); };
         const delBtn = document.createElement('button');
+        delBtn.type = 'button';
         delBtn.className = 'btn-sm btn-danger';
         delBtn.textContent = '削除';
         delBtn.onclick = () => { specialComps = specialComps.filter(s => s.id !== sc.id); saveData(); renderSpecialComps(); };
-
-        controls.appendChild(toggleBtn);
-        controls.appendChild(delBtn);
-        div.appendChild(info);
-        div.appendChild(controls);
+        controls.append(toggleBtn, delBtn);
+        div.append(info, controls);
         container.appendChild(div);
     });
 }
@@ -1022,135 +1609,91 @@ function updateFrMemberSelects() {
         label.className = 'slot-label';
         label.textContent = `${i + 1}人目`;
         const sel = document.createElement('select');
-        members.forEach(m => {
-            const opt = document.createElement('option');
-            opt.value = m; opt.textContent = m;
-            sel.appendChild(opt);
-        });
-        row.appendChild(label);
-        row.appendChild(sel);
+        members.forEach(m => { const opt = document.createElement('option'); opt.value = m; opt.textContent = m; sel.appendChild(opt); });
+        row.append(label, sel);
         container.appendChild(row);
     }
 }
-
 function updateFrRolePlayerOptions() {
     const sel = document.getElementById('frRolePlayer');
     sel.innerHTML = '';
-    members.forEach(m => {
-        const opt = document.createElement('option');
-        opt.value = m; opt.textContent = m;
-        sel.appendChild(opt);
-    });
+    members.forEach(m => { const opt = document.createElement('option'); opt.value = m; opt.textContent = m; sel.appendChild(opt); });
 }
-
 function initFrRoleSelect() {
     const roleSel = document.getElementById('frRoleTargetRole');
     roleSel.innerHTML = '';
-    ROLES.forEach(r => {
-        const opt = document.createElement('option');
-        opt.value = r; opt.textContent = ROLE_NAMES[r];
-        roleSel.appendChild(opt);
-    });
+    ROLES.forEach(r => { const opt = document.createElement('option'); opt.value = r; opt.textContent = ROLE_NAMES[r]; roleSel.appendChild(opt); });
 }
-
 function updateFrRoleTarget() {
     const type = document.getElementById('frRoleType').value;
-    const roleSel = document.getElementById('frRoleTargetRole');
-    const heroBtn = document.getElementById('frRoleTargetHeroBtn');
-    if (type === 'ROLE') {
-        roleSel.style.display = 'block';
-        heroBtn.style.display = 'none';
-    } else {
-        roleSel.style.display = 'none';
-        heroBtn.style.display = 'flex';
-        updateFrHeroBtnDisplay();
-    }
+    document.getElementById('frRoleTargetRole').style.display = type === 'ROLE' ? 'block' : 'none';
+    document.getElementById('frRoleTargetHeroBtn').style.display = type === 'ROLE' ? 'none' : 'flex';
+    if (type !== 'ROLE') updateFrHeroBtnDisplay();
 }
-
-function openHeroPickerForFr() {
-    openHeroPicker(frSelectedHero, (selected) => {
-        frSelectedHero = selected.name;
-        updateFrHeroBtnDisplay();
-    });
-}
-
+function openHeroPickerForFr() { openHeroPicker(frSelectedHero, (selected) => { frSelectedHero = selected.name; updateFrHeroBtnDisplay(); }); }
 function updateFrHeroBtnDisplay() {
     const hero = getHeroByName(frSelectedHero);
     document.getElementById('frHeroBtnText').textContent = hero ? hero.jp_name : 'キャラを選択...';
-    document.getElementById('frHeroBtnRole').textContent = hero ? ROLE_NAMES[hero.role] : '';
+    const meta = document.getElementById('frHeroBtnMeta');
+    if (hero) {
+        const cat = hero.category || 'REGULAR';
+        meta.innerHTML = `<span class="role-dot ${hero.role}"></span>${ROLE_NAMES[hero.role]} <span class="cat-badge ${cat}">${getCategoryLabel(cat)}</span>`;
+    } else { meta.innerHTML = ''; }
 }
-
 function addFixedMemberRule() {
-    const selects = document.getElementById('frMemberSelects').querySelectorAll('select');
-    let targets = Array.from(selects).map(s => s.value);
-    if (targets.some(t => !t)) return alert('メンバーを先に登録してください');
-    if (new Set(targets).size !== targets.length) return alert('参加者が重複しています');
-    fixedRules.push({ id: Date.now(), type: 'MEMBER', targets: targets, enabled: true });
+    const targets = Array.from(document.getElementById('frMemberSelects').querySelectorAll('select')).map(s => s.value);
+    if (targets.some(t => !t)) { showToast('メンバーを先に登録してください。', 'warning'); return; }
+    if (new Set(targets).size !== targets.length) { showToast('参加者が重複しています。', 'warning'); return; }
+    fixedRules.push({ id: Date.now(), type: 'MEMBER', targets, enabled: true });
     saveData(); renderFixedRules();
+    showToast('参加者固定ルールを追加しました。', 'success', 2200);
 }
-
 function addFixedRoleRule() {
     const player = document.getElementById('frRolePlayer').value;
     const type = document.getElementById('frRoleType').value;
-    if (!player) return alert('メンバーを先に登録してください');
-
-    let target = '';
-    if (type === 'ROLE') {
-        target = document.getElementById('frRoleTargetRole').value;
-    } else {
-        if (!frSelectedHero) return alert('固定するキャラクターを選択してください');
-        target = frSelectedHero;
-    }
-    fixedRules.push({ id: Date.now(), type: type, targets: [player], targetVal: target, enabled: true });
+    if (!player) { showToast('メンバーを先に登録してください。', 'warning'); return; }
+    const target = type === 'ROLE' ? document.getElementById('frRoleTargetRole').value : frSelectedHero;
+    if (type === 'HERO' && !target) { showToast('固定するキャラクターを選択してください。', 'warning'); return; }
+    fixedRules.push({ id: Date.now(), type, targets: [player], targetVal: target, enabled: true });
     saveData(); renderFixedRules();
+    showToast(`「${player}」の${type === 'ROLE' ? 'ロール' : 'キャラ'}固定ルールを追加しました。`, 'success', 2200);
 }
-
 function renderFixedRules() {
     const container = document.getElementById('fixedRuleList');
     container.innerHTML = '';
-    if (fixedRules.length === 0) {
-        container.innerHTML = '<div class="empty-msg">登録された固定ルールはありません</div>';
-        return;
-    }
+    if (fixedRules.length === 0) { container.innerHTML = '<div class="empty-msg">登録された固定ルールはありません</div>'; return; }
     fixedRules.forEach(rule => {
         const div = document.createElement('div');
         div.className = `setting-card ${rule.enabled ? '' : 'disabled'}`;
-
-        const text = document.createElement('div');
-        text.className = 'info';
-        if (rule.type === 'MEMBER') {
-            text.textContent = `[参加者固定] ${rule.targets.join(' + ')}`;
-        } else if (rule.type === 'ROLE') {
-            text.textContent = `[ロール固定] ${rule.targets[0]} → ${ROLE_NAMES[rule.targetVal]}`;
-        } else {
-            const hName = getHeroByName(rule.targetVal)?.jp_name || rule.targetVal;
-            text.textContent = `[キャラ固定] ${rule.targets[0]} → ${hName}`;
-        }
-
+        const info = document.createElement('div');
+        info.className = 'info';
+        const title = document.createElement('div');
+        title.className = 'info-title';
+        if (rule.type === 'MEMBER') title.textContent = `[参加者固定] ${rule.targets.join(' ＋ ')}`;
+        else if (rule.type === 'ROLE') title.textContent = `[ロール固定] ${rule.targets[0]} → ${ROLE_NAMES[rule.targetVal]}`;
+        else title.textContent = `[キャラ固定] ${rule.targets[0]} → ${getHeroByName(rule.targetVal)?.jp_name || rule.targetVal}`;
+        info.appendChild(title);
         const controls = document.createElement('div');
         controls.className = 'actions';
         const toggleBtn = document.createElement('button');
-        toggleBtn.className = 'btn-sm';
+        toggleBtn.type = 'button'; toggleBtn.className = 'btn-sm';
         toggleBtn.textContent = rule.enabled ? '無効化' : '有効化';
         toggleBtn.onclick = () => { rule.enabled = !rule.enabled; saveData(); renderFixedRules(); };
         const delBtn = document.createElement('button');
-        delBtn.className = 'btn-sm btn-danger';
+        delBtn.type = 'button'; delBtn.className = 'btn-sm btn-danger';
         delBtn.textContent = '削除';
         delBtn.onclick = () => { fixedRules = fixedRules.filter(r => r.id !== rule.id); saveData(); renderFixedRules(); };
-
-        controls.appendChild(toggleBtn);
-        controls.appendChild(delBtn);
-        div.appendChild(text);
-        div.appendChild(controls);
+        controls.append(toggleBtn, delBtn);
+        div.append(info, controls);
         container.appendChild(div);
     });
 }
 
 /**
- * ユーティリティ配列シャッフル
+ * ユーティリティ：シャッフル & スコア付きランダム選出（上位候補から重み付き）
  */
 function shuffle(array) {
-    let ary = [...array];
+    const ary = [...array];
     for (let i = ary.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [ary[i], ary[j]] = [ary[j], ary[i]];
@@ -1158,29 +1701,50 @@ function shuffle(array) {
     return ary;
 }
 
+function pickWeightedLowestCost(scoredItems, temperature = 1.8) {
+    if (scoredItems.length === 1) return scoredItems[0].item;
+    const minCost = Math.min(...scoredItems.map(s => s.cost));
+    const weights = scoredItems.map(s => Math.exp(-(s.cost - minCost) / temperature));
+    const total = weights.reduce((a, b) => a + b, 0);
+    let r = Math.random() * total;
+    for (let i = 0; i < scoredItems.length; i++) {
+        r -= weights[i];
+        if (r <= 0) return scoredItems[i].item;
+    }
+    return scoredItems[scoredItems.length - 1].item;
+}
+
 /**
- * メイン抽選ロジック（既存仕様維持）
+ * 体験ベース重複回避・メイン抽選ロジック
+ * 優先順位: ロール固定機能 ＞ 個別固定ルール・選出除外・抽選対象区分
  */
 function generateTeams() {
     const mode = parseInt(document.getElementById('matchMode').value, 10);
     const requiredPlayers = mode * 2;
 
     if (members.length < requiredPlayers) {
-        alert(`登録メンバー数が足りません。${requiredPlayers}名以上登録してください。`);
+        showToast(`登録メンバー数が足りません。${requiredPlayers}名以上登録してください。`, 'warning', 4200);
         return;
     }
 
-    let pool = shuffle([...members]);
+    const stages = LIST_STAGE.filter(s => s.mode === mode);
+    if (stages.length === 0) {
+        showToast(`${mode}v${mode} 用のステージが登録されていません。`, 'error', 4200);
+        return;
+    }
+
+    // 1. 参加者選出（待機回数優先＋同点ランダム）
+    const pool = shuffle([...members]);
     pool.sort((a, b) => (waitScores[b] || 0) - (waitScores[a] || 0));
 
-    let selectedPlayers = [];
-    for (let p of pool) {
+    const selectedPlayers = [];
+    for (const p of pool) {
         if (selectedPlayers.length >= requiredPlayers) break;
         if (selectedPlayers.includes(p)) continue;
 
-        let memberRule = fixedRules.find(r => r.type === 'MEMBER' && r.enabled && r.targets.includes(p));
+        const memberRule = fixedRules.find(r => r.type === 'MEMBER' && r.enabled && r.targets.includes(p));
         if (memberRule) {
-            let needed = memberRule.targets.filter(t => !selectedPlayers.includes(t) && members.includes(t));
+            const needed = memberRule.targets.filter(t => !selectedPlayers.includes(t) && members.includes(t));
             if (selectedPlayers.length + needed.length <= requiredPlayers) {
                 selectedPlayers.push(...needed);
             }
@@ -1194,63 +1758,85 @@ function generateTeams() {
         else waitScores[m] = (waitScores[m] || 0) + 1;
     });
 
+    // 2. チーム分けスコア計算（同じ味方・同じ対戦カード・同じ相手との連続対戦を減衰ペナルティで回避）
     const allCombinations = getTeamCombinations(selectedPlayers, mode);
     let validCombinations = allCombinations.filter(comb => {
-        let valid = true;
         const activeMemberRules = fixedRules.filter(r => r.type === 'MEMBER' && r.enabled);
-        for (let rule of activeMemberRules) {
-            let inRed = rule.targets.every(t => comb[0].includes(t) || !selectedPlayers.includes(t));
-            let inBlue = rule.targets.every(t => comb[1].includes(t) || !selectedPlayers.includes(t));
-            if (!inRed && !inBlue) { valid = false; break; }
+        for (const rule of activeMemberRules) {
+            const inRed = rule.targets.every(t => comb[0].includes(t) || !selectedPlayers.includes(t));
+            const inBlue = rule.targets.every(t => comb[1].includes(t) || !selectedPlayers.includes(t));
+            if (!inRed && !inBlue) return false;
         }
-        return valid;
+        return true;
     });
-
     if (validCombinations.length === 0) validCombinations = allCombinations;
 
-    let minPenalty = Infinity;
-    let bestCombinations = [];
-    validCombinations.forEach(comb => {
-        let penalty = 0;
-        teamHistory.forEach(historyMatch => {
-            comb.forEach(team => {
-                let overlap = historyMatch[0].filter(p => team.includes(p)).length;
-                if (overlap >= 2) penalty++;
-                overlap = historyMatch[1].filter(p => team.includes(p)).length;
-                if (overlap >= 2) penalty++;
+    const scoredCombos = validCombinations.map(comb => {
+        let cost = 0;
+        const [red, blue] = comb;
+        teamHistory.forEach((h, idx) => {
+            const decay = Math.pow(0.62, idx); // 直前ほど強いペナルティ
+            const hRed = h[0] || [];
+            const hBlue = h[1] || [];
+
+            // 味方ペア重複ペナルティ（強）
+            [red, blue].forEach(team => {
+                [hRed, hBlue].forEach(pastTeam => {
+                    const overlap = team.filter(p => pastTeam.includes(p)).length;
+                    if (overlap >= 2) cost += overlap * overlap * 3.0 * decay;
+                });
             });
+
+            // 紅蒼の完全同一カード重複ペナルティ（特大）
+            const sameCardA = red.every(p => hRed.includes(p)) && blue.every(p => hBlue.includes(p));
+            const sameCardB = red.every(p => hBlue.includes(p)) && blue.every(p => hRed.includes(p));
+            if (sameCardA || sameCardB) cost += 22 * decay;
         });
-        if (penalty < minPenalty) {
-            minPenalty = penalty;
-            bestCombinations = [comb];
-        } else if (penalty === minPenalty) {
-            bestCombinations.push(comb);
-        }
+        return { item: comb, cost };
     });
 
-    const finalTeams = shuffle(bestCombinations)[0];
+    const finalTeams = pickWeightedLowestCost(scoredCombos, 2.2);
     const teamRedPlayers = finalTeams[0];
     const teamBluePlayers = finalTeams[1];
 
-    const stages = LIST_STAGE.filter(s => s.mode === mode);
-    const selectedStage = stages[Math.floor(Math.random() * stages.length)];
+    // 3. ステージ選出（直近ステージの連続回避）
+    const scoredStages = stages.map(st => {
+        let cost = 0;
+        const idx = stageHistory.indexOf(st.name);
+        if (idx !== -1) cost += 12 * Math.pow(0.55, idx);
+        return { item: st, cost };
+    });
+    const selectedStage = pickWeightedLowestCost(scoredStages, 1.5);
 
-    const teamRedData = assignRolesAndHeroes(teamRedPlayers, mode, 'RED');
-    const teamBlueData = assignRolesAndHeroes(teamBluePlayers, mode, 'BLUE', teamRedData.roleAllocations);
+    // 4. ロール＆ヒーロー選出（同じマッチ内の別チーム被りも抑制）
+    const ignoredNotices = [];
+    const triggeredSpecialComps = [];
+    const currentMatchHeroes = new Set();
 
+    const teamRedData = assignRolesAndHeroes(teamRedPlayers, mode, '紅チーム', null, currentMatchHeroes, ignoredNotices, triggeredSpecialComps);
+    const teamBlueData = assignRolesAndHeroes(teamBluePlayers, mode, '蒼チーム', teamRedData.roleAllocations, currentMatchHeroes, ignoredNotices, triggeredSpecialComps);
+
+    // 5. 履歴更新
     teamHistory.unshift([teamRedPlayers, teamBluePlayers]);
-    if (teamHistory.length > 3) teamHistory.pop();
+    if (teamHistory.length > 6) teamHistory.pop();
 
-    let matchNo = matchHistoryAll.length + 1;
+    stageHistory.unshift(selectedStage.name);
+    if (stageHistory.length > 5) stageHistory.pop();
+
+    const usedThisMatch = [...teamRedData.results, ...teamBlueData.results].map(r => r.hero.name);
+    matchHeroesHistory.unshift(usedThisMatch);
+    if (matchHeroesHistory.length > 3) matchHeroesHistory.pop();
+
+    const matchNo = matchHistoryAll.length > 0 ? Math.max(...matchHistoryAll.map(h => h.no || 0)) + 1 : 1;
     [...teamRedData.results, ...teamBlueData.results].forEach(res => {
-        let p = res.player;
+        const p = res.player;
         if (!roleHistory[p]) roleHistory[p] = [];
         roleHistory[p].unshift(res.role);
-        if (roleHistory[p].length > 2) roleHistory[p].pop();
+        if (roleHistory[p].length > 6) roleHistory[p].pop();
 
         if (!heroHistory[p]) heroHistory[p] = [];
         heroHistory[p].unshift(res.hero.name);
-        if (heroHistory[p].length > 10) heroHistory[p].pop();
+        if (heroHistory[p].length > 14) heroHistory[p].pop();
 
         matchHistoryAll.push({
             no: matchNo,
@@ -1262,162 +1848,301 @@ function generateTeams() {
     });
 
     saveData();
-    drawResult(selectedStage, teamRedData.results, teamBlueData.results);
+    drawResult(selectedStage, teamRedData, teamBlueData);
+    renderHistoryPreview();
+
+    // 通知はトーストのみ（対戦表の中には出さない）
+    if (triggeredSpecialComps.length > 0) {
+        showToast('', 'special', 6500, {
+            title: '特殊編成が選出されました',
+            items: triggeredSpecialComps.map(s => `${s.teamLabel}：${s.name}（${s.heroNames.join(' ＋ ')}）`)
+        });
+    }
+    if (ignoredNotices.length > 0) {
+        showToast('', 'warning', 7500, {
+            title: `ロール固定を優先し ${ignoredNotices.length}件 の設定を無視しました`,
+            items: ignoredNotices
+        });
+    }
 }
 
 function getTeamCombinations(players, teamSize) {
-    let results = [];
+    const results = [];
     function combine(idx, currentTeam) {
         if (currentTeam.length === teamSize) {
-            let otherTeam = players.filter(p => !currentTeam.includes(p));
+            const otherTeam = players.filter(p => !currentTeam.includes(p));
             results.push([currentTeam, otherTeam]);
             return;
         }
-        for (let i = idx; i < players.length; i++) {
-            combine(i + 1, [...currentTeam, players[i]]);
-        }
+        for (let i = idx; i < players.length; i++) combine(i + 1, [...currentTeam, players[i]]);
     }
     combine(0, []);
     return results.slice(0, results.length / 2);
 }
 
-function assignRolesAndHeroes(players, mode, teamColor, opponentRoles = null) {
+function assignRolesAndHeroes(players, mode, teamLabel, opponentRoles, currentMatchHeroes, ignoredNotices, triggeredSpecialComps) {
     const isRoleFixed = document.getElementById('roleFixedToggle').checked;
     const isSameRole = document.getElementById('sameRoleToggle').checked;
+    const fixedChecked = isRoleFixed
+        ? Array.from(document.querySelectorAll('.role-fixed-cb')).filter(cb => cb.checked).map(cb => cb.value)
+        : [];
 
-    let fixedPlayerRules = players.map(p => {
-        return { player: p, rule: fixedRules.find(r => r.enabled && r.targets.includes(p) && (r.type === 'ROLE' || r.type === 'HERO')) };
-    }).filter(x => x.rule);
+    const fixedPlayerRules = players.map(p => ({
+        player: p,
+        rule: fixedRules.find(r => r.enabled && r.targets.includes(p) && (r.type === 'ROLE' || r.type === 'HERO'))
+    })).filter(x => x.rule);
 
-    let requiredRoles = [];
-    fixedPlayerRules.forEach(x => {
-        if (x.rule.type === 'ROLE') requiredRoles.push(x.rule.targetVal);
-        else {
-            let h = getHeroByName(x.rule.targetVal);
-            if (h) requiredRoles.push(h.role);
-        }
-    });
-
+    // 1. ロール構成（ロール固定が最優先）
     let targetRoles = [];
-    if (isSameRole && opponentRoles) {
+    if (isRoleFixed && fixedChecked.length > 0) {
+        targetRoles = [...fixedChecked];
+        const remainingPool = shuffle(ROLES.filter(r => !targetRoles.includes(r)));
+        while (targetRoles.length < mode && remainingPool.length > 0) targetRoles.push(remainingPool.pop());
+        while (targetRoles.length < mode) targetRoles.push(ROLES[Math.floor(Math.random() * ROLES.length)]);
+    } else if (isSameRole && opponentRoles) {
         targetRoles = [...opponentRoles];
     } else {
+        const requiredRoles = [];
+        fixedPlayerRules.forEach(x => {
+            if (x.rule.type === 'ROLE') requiredRoles.push(x.rule.targetVal);
+            else {
+                const h = getHeroByName(x.rule.targetVal);
+                if (h) requiredRoles.push(h.role);
+            }
+        });
         targetRoles = [...requiredRoles];
-        let pool = [...ROLES];
-        if (isRoleFixed) {
-            let fixedChecked = Array.from(document.querySelectorAll('.role-fixed-cb')).filter(cb => cb.checked).map(cb => cb.value);
-            fixedChecked.forEach(r => { if (!targetRoles.includes(r)) targetRoles.push(r); });
-        }
-        pool = shuffle(pool.filter(r => !targetRoles.includes(r)));
+        const pool = shuffle(ROLES.filter(r => !targetRoles.includes(r)));
         while (targetRoles.length < mode && pool.length > 0) targetRoles.push(pool.pop());
         while (targetRoles.length < mode) targetRoles.push(ROLES[Math.floor(Math.random() * ROLES.length)]);
     }
-
     targetRoles = targetRoles.slice(0, mode);
 
+    // 2. 個別固定ルール適用（矛盾する場合は無視してトースト通知）
     let unassignedPlayers = [...players];
-    let unassignedRoles = [...targetRoles];
-    let allocations = [];
+    const unassignedRoles = [...targetRoles];
+    const allocations = [];
 
     fixedPlayerRules.forEach(x => {
-        let role = x.rule.type === 'ROLE' ? x.rule.targetVal : getHeroByName(x.rule.targetVal).role;
-        let idx = unassignedRoles.indexOf(role);
+        const heroObj = x.rule.type === 'HERO' ? getHeroByName(x.rule.targetVal) : null;
+        if (x.rule.type === 'HERO' && !heroObj) {
+            ignoredNotices.push(`[${teamLabel}] 「${x.player}」のキャラ固定（${x.rule.targetVal}）は存在しないため無視`);
+            return;
+        }
+        const role = x.rule.type === 'ROLE' ? x.rule.targetVal : heroObj.role;
+        const idx = unassignedRoles.indexOf(role);
+
         if (idx !== -1) {
-            allocations.push({ player: x.player, role: role, forcedHero: x.rule.type === 'HERO' ? x.rule.targetVal : null });
+            allocations.push({ player: x.player, role, forcedHero: x.rule.type === 'HERO' ? heroObj.name : null });
             unassignedRoles.splice(idx, 1);
             unassignedPlayers = unassignedPlayers.filter(p => p !== x.player);
+        } else {
+            const ruleDesc = x.rule.type === 'ROLE'
+                ? `ロール固定(${ROLE_NAMES[role]})`
+                : `キャラ固定(${heroObj.jp_name}/${ROLE_NAMES[role]})`;
+            ignoredNotices.push(`[${teamLabel}] 「${x.player}」の ${ruleDesc} はロール固定と矛盾するため無視`);
         }
     });
 
+    // 3. 残りプレイヤーへのロール割当（直近連続回避＋全体偏り平準化）
     unassignedPlayers = shuffle(unassignedPlayers);
-    for (let p of unassignedPlayers) {
-        let pRoleHistory = roleHistory[p] || [];
-        let candidates = unassignedRoles.filter(r => !pRoleHistory.includes(r));
-        if (candidates.length === 0) candidates = unassignedRoles;
-        let chosenRole = candidates[Math.floor(Math.random() * candidates.length)];
-        allocations.push({ player: p, role: chosenRole, forcedHero: null });
-        unassignedRoles.splice(unassignedRoles.indexOf(chosenRole), 1);
+    for (const p of unassignedPlayers) {
+        const pRoleHist = roleHistory[p] || [];
+        const scoredRoles = unassignedRoles.map((r, rIdx) => {
+            let cost = 0;
+            // 直近の連続ペナルティ（指数減衰）
+            pRoleHist.forEach((pastRole, hIdx) => {
+                if (pastRole === r) cost += 12 * Math.pow(0.55, hIdx);
+            });
+            // 直近6戦中の出現回数による偏りペナルティ
+            const freq = pRoleHist.filter(pr => pr === r).length;
+            cost += freq * 1.5;
+            return { item: { r, rIdx }, cost };
+        });
+        const chosen = pickWeightedLowestCost(scoredRoles, 1.8);
+        allocations.push({ player: p, role: chosen.r, forcedHero: null });
+        unassignedRoles.splice(chosen.rIdx, 1);
     }
 
-    let appliedScHeroes = {};
+    // 4. 特殊編成チェック
+    const appliedScHeroes = {};
+    let triggeredComp = null;
     const activeSc = specialComps.filter(sc => sc.enabled);
     if (activeSc.length > 0) {
-        let teamRoleMap = allocations.map(a => a.role).sort().join(',');
-        for (let sc of shuffle(activeSc)) {
-            let scHeroesObj = sc.heroes.map(hn => getHeroByName(hn)).filter(Boolean);
+        const teamRoleMap = allocations.map(a => a.role).sort().join(',');
+        for (const sc of shuffle(activeSc)) {
+            const scHeroesObj = sc.heroes.map(hn => getHeroByName(hn)).filter(Boolean);
             if (scHeroesObj.length !== mode) continue;
-            let scRoleMap = scHeroesObj.map(h => h.role).sort().join(',');
-            if (teamRoleMap === scRoleMap) {
-                let canApply = true;
-                for (let alloc of allocations) {
-                    if (alloc.forcedHero) continue;
-                    let targetScHero = scHeroesObj.find(h => h.role === alloc.role);
-                    if (!targetScHero) { canApply = false; break; }
-                    if (excludedHeroes.includes(targetScHero.name)) { canApply = false; break; }
-                    let notOwned = LIST_NOT_OWNED.filter(n => n.player_jp_name === alloc.player).map(n => n.hero_name);
-                    if (notOwned.includes(targetScHero.name)) { canApply = false; break; }
+            if (scHeroesObj.map(h => h.role).sort().join(',') !== teamRoleMap) continue;
+
+            const availableScHeroes = [...scHeroesObj];
+            const tempMap = {};
+            let canApply = true;
+
+            for (const alloc of allocations) {
+                if (alloc.forcedHero) {
+                    const mIdx = availableScHeroes.findIndex(h => h.name === alloc.forcedHero);
+                    if (mIdx === -1) { canApply = false; break; }
+                    availableScHeroes.splice(mIdx, 1);
+                    continue;
                 }
-                if (canApply && Math.random() < 0.10) {
-                    allocations.forEach(alloc => {
-                        if (!alloc.forcedHero) {
-                            let h = scHeroesObj.find(h => h.role === alloc.role);
-                            if (h) appliedScHeroes[alloc.player] = h.name;
-                        }
-                    });
-                    break;
-                }
+                const tIdx = availableScHeroes.findIndex(h => h.role === alloc.role);
+                if (tIdx === -1) { canApply = false; break; }
+                const targetHero = availableScHeroes[tIdx];
+                if (!matchesCategoryMode(targetHero, heroCategoryMode)) { canApply = false; break; }
+                if (excludedHeroes.includes(targetHero.name)) { canApply = false; break; }
+                const notOwned = LIST_NOT_OWNED.filter(n => n.player_jp_name === alloc.player).map(n => n.hero_name);
+                if (notOwned.includes(targetHero.name)) { canApply = false; break; }
+                if (currentMatchHeroes.has(targetHero.name)) { canApply = false; break; }
+                tempMap[alloc.player] = targetHero.name;
+                availableScHeroes.splice(tIdx, 1);
+            }
+
+            if (canApply && Math.random() < specialCompRate) {
+                Object.assign(appliedScHeroes, tempMap);
+                triggeredComp = { teamLabel, name: sc.name, heroNames: scHeroesObj.map(h => h.jp_name) };
+                triggeredSpecialComps.push(triggeredComp);
+                break;
             }
         }
     }
 
-    let results = allocations.map(alloc => {
+    // 5. ヒーロー選出（参加者目線の体験重視スコアリング）
+    const results = allocations.map(alloc => {
         let hero = null;
-        if (alloc.forcedHero) hero = getHeroByName(alloc.forcedHero);
-        else if (appliedScHeroes[alloc.player]) hero = getHeroByName(appliedScHeroes[alloc.player]);
-        else hero = selectHeroLRU(alloc.role, alloc.player);
+        if (alloc.forcedHero) {
+            hero = getHeroByName(alloc.forcedHero);
+        } else if (appliedScHeroes[alloc.player]) {
+            hero = getHeroByName(appliedScHeroes[alloc.player]);
+        } else {
+            hero = selectHeroExperienceAware(alloc.role, alloc.player, teamLabel, isRoleFixed, currentMatchHeroes, ignoredNotices);
+        }
         if (!hero) {
-            let fallbackList = LIST_HERO.filter(h => h.role === alloc.role);
+            const fallbackList = LIST_HERO.filter(h => h.role === alloc.role);
             hero = fallbackList[Math.floor(Math.random() * fallbackList.length)];
         }
-        return { player: alloc.player, role: alloc.role, hero: hero };
+        currentMatchHeroes.add(hero.name);
+        return { player: alloc.player, role: alloc.role, hero };
     });
 
     results.sort((a, b) => ROLES.indexOf(a.role) - ROLES.indexOf(b.role));
-    return { roleAllocations: targetRoles, results: results };
+    return { roleAllocations: targetRoles, results, triggeredComp };
 }
 
-function selectHeroLRU(role, player) {
-    let candidates = LIST_HERO.filter(h => h.role === role);
-    candidates = candidates.filter(h => !excludedHeroes.includes(h.name));
-    let notOwned = LIST_NOT_OWNED.filter(n => n.player_jp_name === player).map(n => n.hero_name);
-    candidates = candidates.filter(h => !notOwned.includes(h.name));
-    if (candidates.length === 0) candidates = LIST_HERO.filter(h => h.role === role);
+function selectHeroExperienceAware(role, player, teamLabel, isRoleFixed, currentMatchHeroes, ignoredNotices) {
+    const roleHeroes = LIST_HERO.filter(h => h.role === role);
+    const notOwned = LIST_NOT_OWNED.filter(n => n.player_jp_name === player).map(n => n.hero_name);
 
-    let history = heroHistory[player] || [];
-    let unused = candidates.filter(h => !history.includes(h.name));
-    if (unused.length > 0) return unused[Math.floor(Math.random() * unused.length)];
+    let candidates = roleHeroes.filter(h =>
+        matchesCategoryMode(h, heroCategoryMode) &&
+        !excludedHeroes.includes(h.name) &&
+        !notOwned.includes(h.name)
+    );
 
-    candidates.sort((a, b) => history.indexOf(b.name) - history.indexOf(a.name));
-    let oldestIndex = history.indexOf(candidates[0].name);
-    let oldestCandidates = candidates.filter(h => history.indexOf(h.name) === oldestIndex);
-    return oldestCandidates[Math.floor(Math.random() * oldestCandidates.length)];
+    if (candidates.length === 0) {
+        const relaxedOwned = roleHeroes.filter(h => !notOwned.includes(h.name));
+        if (relaxedOwned.length > 0) {
+            const picked = pickHeroByExperienceCost(relaxedOwned, player, currentMatchHeroes);
+            const reasonPrefix = isRoleFixed ? 'ロール固定優先のため、' : '';
+            const filterDesc = heroCategoryMode !== 'ALL' ? '選出除外・対象区分' : '選出除外';
+            ignoredNotices.push(`[${teamLabel}] 「${player}」の${ROLE_NAMES[role]}枠は候補0体のため、${reasonPrefix}${filterDesc}を無視し「${picked.jp_name}」を選出`);
+            return picked;
+        }
+        const picked = pickHeroByExperienceCost(roleHeroes, player, currentMatchHeroes);
+        ignoredNotices.push(`[${teamLabel}] 「${player}」の${ROLE_NAMES[role]}枠は所持候補0体のため、選出除外・未所持を無視し「${picked.jp_name}」を選出`);
+        return picked;
+    }
+
+    return pickHeroByExperienceCost(candidates, player, currentMatchHeroes);
 }
 
-function drawResult(stage, redResults, blueResults) {
+function pickHeroByExperienceCost(candidates, player, currentMatchHeroes) {
+    const pHeroHist = heroHistory[player] || [];
+    const scored = candidates.map(h => {
+        let cost = 0;
+
+        // (A) 同じマッチの別チームで既に出たヒーローのミラー被り回避（最優先）
+        if (currentMatchHeroes.has(h.name)) cost += 40;
+
+        // (B) 参加者本人の直近使用履歴（新しいほど強いペナルティ）
+        const pIdx = pHeroHist.indexOf(h.name);
+        if (pIdx !== -1) cost += 28 * Math.pow(0.68, pIdx);
+
+        // (C) 直近3戦に敵・味方問わず試合全体に登場したヒーロー（同じ体験を続けさせない）
+        matchHeroesHistory.forEach((heroSetArr, mIdx) => {
+            if (heroSetArr.includes(h.name)) {
+                cost += 11 * Math.pow(0.55, mIdx);
+            }
+        });
+
+        return { item: h, cost };
+    });
+
+    return pickWeightedLowestCost(scored, 2.5);
+}
+
+function drawResult(stage, redData, blueData) {
     document.getElementById('resultArea').style.display = 'block';
     document.getElementById('stageResult').textContent = `ステージ: ${stage.jp_name}`;
     const isHideHero = document.getElementById('hideHeroName').checked;
 
-    const buildHtml = (results) => results.map(r => `
-        <div class="player-row">
-            <div class="wrap-text" title="${r.player}">${r.player}</div>
-            <div style="font-size: 0.82rem; color: var(--muted-text);">${ROLE_NAMES[r.role]}</div>
-            <div class="wrap-text" style="font-weight: bold;" title="${r.hero.jp_name}">${isHideHero ? '???' : r.hero.jp_name}</div>
-        </div>
-    `).join('');
+    // チームカードの特殊編成チップ（継続表示）
+    const redCard = document.getElementById('teamRedCard');
+    const redChip = document.getElementById('teamRedSpecialChip');
+    if (redData.triggeredComp) {
+        redCard.classList.add('special-triggered');
+        redChip.textContent = `特殊編成: ${redData.triggeredComp.name}`;
+        redChip.style.display = 'inline-block';
+    } else {
+        redCard.classList.remove('special-triggered');
+        redChip.style.display = 'none';
+    }
 
-    document.getElementById('teamRedArea').innerHTML = buildHtml(redResults);
-    document.getElementById('teamBlueArea').innerHTML = buildHtml(blueResults);
+    const blueCard = document.getElementById('teamBlueCard');
+    const blueChip = document.getElementById('teamBlueSpecialChip');
+    if (blueData.triggeredComp) {
+        blueCard.classList.add('special-triggered');
+        blueChip.textContent = `特殊編成: ${blueData.triggeredComp.name}`;
+        blueChip.style.display = 'inline-block';
+    } else {
+        blueCard.classList.remove('special-triggered');
+        blueChip.style.display = 'none';
+    }
+
+    const buildRows = (containerId, results) => {
+        const container = document.getElementById(containerId);
+        container.innerHTML = '';
+        results.forEach(r => {
+            const row = document.createElement('div');
+            row.className = 'player-row';
+
+            const pDiv = document.createElement('div');
+            pDiv.className = 'wrap-text';
+            pDiv.title = r.player;
+            pDiv.textContent = r.player;
+
+            const rDiv = document.createElement('div');
+            rDiv.className = 'role-cell';
+            rDiv.innerHTML = `<span class="role-dot ${r.role}"></span><span>${ROLE_NAMES[r.role]}</span>`;
+
+            const hDiv = document.createElement('div');
+            hDiv.className = 'hero-cell';
+            const hSpan = document.createElement('span');
+            hSpan.textContent = isHideHero ? '???' : r.hero.jp_name;
+            hDiv.appendChild(hSpan);
+            if (!isHideHero) {
+                const cat = r.hero.category || 'REGULAR';
+                const cBadge = document.createElement('span');
+                cBadge.className = `cat-badge ${cat}`;
+                cBadge.textContent = getCategoryLabel(cat);
+                hDiv.appendChild(cBadge);
+            }
+            row.append(pDiv, rDiv, hDiv);
+            container.appendChild(row);
+        });
+    };
+
+    buildRows('teamRedArea', redData.results);
+    buildRows('teamBlueArea', blueData.results);
 }
 
 function copyTeam(areaId, btnElement) {
@@ -1425,22 +2150,44 @@ function copyTeam(areaId, btnElement) {
     const players = Array.from(area.querySelectorAll('.player-row > div:first-child')).map(el => el.textContent);
     navigator.clipboard.writeText(players.join('、')).then(() => {
         const originalText = btnElement.textContent;
-        btnElement.textContent = 'コピー完了!';
+        btnElement.textContent = 'コピー完了';
         btnElement.style.backgroundColor = 'var(--success)';
-        btnElement.style.color = '#fff';
-        setTimeout(() => {
-            btnElement.textContent = originalText;
-            btnElement.style.backgroundColor = '';
-            btnElement.style.color = '';
-        }, 2000);
+        btnElement.style.color = '#0b1612';
+        showToast('メンバーリストをクリップボードにコピーしました。', 'success', 2200);
+        setTimeout(() => { btnElement.textContent = originalText; btnElement.style.backgroundColor = ''; btnElement.style.color = ''; }, 2000);
+    }).catch(() => showToast('コピーに失敗しました。', 'error', 2800));
+}
+
+function toggleHistoryPanel() {
+    historyExpanded = !historyExpanded;
+    document.getElementById('historyList').style.display = historyExpanded ? 'block' : 'none';
+    document.getElementById('historyArrow').textContent = historyExpanded ? '▲ 隠す' : '▼ 表示';
+}
+
+function renderHistoryPreview() {
+    const container = document.getElementById('historyList');
+    container.innerHTML = '';
+    if (matchHistoryAll.length === 0) {
+        container.innerHTML = '<div class="empty-msg">まだ履歴はありません</div>';
+        return;
+    }
+    const recent = [...matchHistoryAll].slice(-24).reverse();
+    recent.forEach(item => {
+        const row = document.createElement('div');
+        row.className = 'history-item';
+        const no = document.createElement('span'); no.style.color = 'var(--muted-text)'; no.textContent = `#${item.no}`;
+        const team = document.createElement('span'); team.style.fontWeight = '700'; team.style.color = item.team === '紅' ? 'var(--red-team)' : 'var(--blue-team)'; team.textContent = item.team;
+        const player = document.createElement('span'); player.className = 'wrap-text'; player.textContent = item.player;
+        const role = document.createElement('span'); role.className = 'history-role-col'; role.style.color = 'var(--muted-text)'; role.textContent = item.role;
+        const hero = document.createElement('span'); hero.className = 'wrap-text'; hero.style.fontWeight = '600'; hero.textContent = item.hero;
+        row.append(no, team, player, role, hero);
+        container.appendChild(row);
     });
 }
 
 window.dumpHistory = function() {
     console.log("マッチNo\t所属チーム\t参加者\t使用ロール(和名)\t使用ヒーロー(和名)");
-    matchHistoryAll.forEach(r => {
-        console.log(`${r.no}\t${r.team}\t${r.player}\t${r.role}\t${r.hero}`);
-    });
+    matchHistoryAll.forEach(r => console.log(`${r.no}\t${r.team}\t${r.player}\t${r.role}\t${r.hero}`));
     return "Output completed. Check console.";
 };
 
